@@ -21,7 +21,8 @@
       "TaskUpdate",
       "mcp__pencil",
       "mcp__claude_ai_Notion",
-      "mcp__plugin_claude-mem_mcp-search"
+      "mcp__plugin_claude-mem_mcp-search",
+      "mcp__claude_ai_Figma"
     ]
   },
   "enableAllProjectMcpServers": true,
