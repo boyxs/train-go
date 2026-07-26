@@ -156,10 +156,11 @@ func (d *GormTaggingDAO) CountRecentByTag(ctx context.Context, tagId int64, sinc
 
 // Tagging 通用多态标签关联（谁·被打了什么·谁打的）。untag = 物理删。
 type Tagging struct {
-	Id        int64  `gorm:"primaryKey;autoIncrement"`
-	TagId     int64  `gorm:"not null;default:0;uniqueIndex:uk_tagging_dedup,priority:3;index:idx_tagging_tag_biz,priority:1"`
-	Biz       string `gorm:"type:varchar(32);not null;default:'';uniqueIndex:uk_tagging_dedup,priority:1;index:idx_tagging_tag_biz,priority:2;index:idx_tagging_target,priority:1"`
-	BizId     int64  `gorm:"not null;default:0;uniqueIndex:uk_tagging_dedup,priority:2;index:idx_tagging_target,priority:2"`
+	Id    int64 `gorm:"primaryKey;autoIncrement"`
+	TagId int64 `gorm:"not null;default:0;uniqueIndex:uk_tagging_dedup,priority:3;index:idx_tagging_tag_biz,priority:1"`
+	// biz+biz_id 的查询走 uk_tagging_dedup 的最左前缀，不另建 idx_tagging_target
+	Biz       string `gorm:"type:varchar(32);not null;default:'';uniqueIndex:uk_tagging_dedup,priority:1;index:idx_tagging_tag_biz,priority:2"`
+	BizId     int64  `gorm:"not null;default:0;uniqueIndex:uk_tagging_dedup,priority:2"`
 	Source    string `gorm:"type:varchar(16);not null;default:'author'"`
 	CreatedAt int64  `gorm:"autoCreateTime:milli"`
 	UpdatedAt int64  `gorm:"autoUpdateTime:milli"`

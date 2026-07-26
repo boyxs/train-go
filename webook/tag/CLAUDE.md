@@ -10,7 +10,7 @@
 
 - **纯同步 gRPC**：HTTP `:8070` 只暴露 `/metrics` + `/health`，业务全走 gRPC `:8071`。
 - **内部不碰 Kafka / cron**：只做同步读写。
-- 与 relation/interaction/comment **同库不分库**（webook 库）；表 `tag`（本体）/ `tagging`（多态关联）/ `tag_follow`（关注边）。DDL 真相源 `tag/scripts/tag.sql`（AutoMigrate 之外，与 dao model 严格对齐）。
+- 与 relation/interaction/comment **同库不分库**（webook 库）；表 `tag`（本体）/ `tagging`（多态关联）/ `tag_follow`（关注边）。DDL 真相源 `webook/migrations/shared/`，改表走 `make -f mk/db.mk create FAMILY=shared`。
 - **通用性铁律**：`biz` 是入参，方法名/message 名禁硬编码具体业务——用 `BizIdsByTag`（❌ `ArticleIdsByTag`）。insert-or-ensure 一律 `Upsert`（❌ `FindOrCreate`）。
 
 ## 接入方

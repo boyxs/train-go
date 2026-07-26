@@ -649,7 +649,7 @@ ON DUPLICATE KEY UPDATE
 
 ## 9. 控制库 5 表
 
-每张表的角色与字段（DDL 在 `webook/migrator/scripts/migrator.sql`）：
+每张表的角色与字段（DDL 在 `webook/migrations/migrator/`）：
 
 | 表 | 用途 | 关键字段 | 谁写 | 谁读 |
 |----|------|----------|------|------|
@@ -1202,7 +1202,7 @@ RENAME TABLE published_article TO _deprecated_published_article;
 
 ### 19.4 `repository` + `dao` + `cache` — 5 张表的 CRUD
 
-**先读**：`scripts/migrator.sql`（5 表 schema） → `dao/task.go` → `repository/task.go`
+**先读**：`webook/migrations/migrator/000001_baseline.up.sql`（5 表 schema） → `dao/task.go` → `repository/task.go`
 
 ```
 repository/
@@ -1418,8 +1418,8 @@ docker compose -f deploy/docker-compose.yaml ps
 ### 20.2 跑端到端迁移演练（本地）
 
 ```bash
-# 0. 准备数据
-mysql -h localhost -u root -p13520 webook < webook/scripts/webook.sql
+# 0. 准备数据（建表 + 灌种子）
+cd webook && make -f mk/db.mk up FAMILY=shared && make -f mk/db.mk seed
 
 # 1. 设默认 JWT 签发（本地跳 JWT 校验，yaml server.http.jwt.disabled=true）
 TOKEN=$(curl -s -X POST http://localhost:8010/users/login \

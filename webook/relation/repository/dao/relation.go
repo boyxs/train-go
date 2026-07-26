@@ -263,7 +263,9 @@ func (RelationStats) TableName() string { return "relation_stats" }
 
 // BlockRelation 黑名单（uid 拉黑 blocked_uid；低频，取消=物理删）。
 type BlockRelation struct {
-	Id         int64 `gorm:"primaryKey;autoIncrement"`
+	Id int64 `gorm:"primaryKey;autoIncrement"`
+	// idx_relation_block_uid 不可删：InnoDB 给二级索引补 PK，它实为 (uid,id)，
+	// ListBlocks 的 WHERE uid=? ORDER BY id DESC 靠它反向扫；只留 (uid,blocked_uid) 会 filesort。
 	Uid        int64 `gorm:"uniqueIndex:uk_relation_block_edge,priority:1;index:idx_relation_block_uid"`
 	BlockedUid int64 `gorm:"uniqueIndex:uk_relation_block_edge,priority:2"`
 	CreatedAt  int64 `gorm:"autoCreateTime:milli"`

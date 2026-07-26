@@ -5,6 +5,7 @@
 ## 速查目录
 
 - [快速开始](#快速开始)
+- [低配路径：make 分层起](#低配路径make-分层起资源紧张时)
 - [CI/CD 流程](#cicd-流程按-env-讲清楚)
 - [日常操作](#日常操作)
 - [环境配置](#环境配置env变量清单)
@@ -129,6 +130,60 @@ echo '<ACR 访问凭证>' | docker login registry.cn-hangzhou.aliyuncs.com -u <�
 - **私有→私有**：阿里 ACR 命名空间设私有即可，对外不可拉；`docker login` 凭证只发给 prod
 - **配额**：个人版 ACR 有免费额度（具体配额以[控制台](https://cr.console.aliyun.com)为准）；企业版按量付费
 - 想省事可以用「主账号 → AccessKey」做 docker login，但权限过大；推荐走 ACR 「访问凭证」只给 pull 权限
+
+---
+
+## 低配路径：make 分层起（资源紧张时）
+
+`./deploy.sh local` 会把**全部**应用服务丢给 `docker compose build`，而 compose 默认**并行构建**——小内存机器上 11 个 Go/Next.js 构建同时跑必然 OOM 或卡死。`deploy/Makefile` 为此提供分层 + 串行的低配路径。
+
+### 分工
+
+| | `deploy.sh` | `Makefile` |
+|---|---|---|
+| 定位 | 服务器运维入口（全量动作） | 本地资源受限时的分层起 |
+| 独有能力 | `down` / `nuke` / `rm` / `pull` / `restart` / `--ghcr` / 服务名正则匹配 / 跨 env 自动 stop | `infra`/`obs`/`services` 三条线分开 · 应用**逐一** build+up |
+| 共用 | 同一份 `docker-compose.yaml` + `docker-compose.local.yaml` + `.env.<env>`，project 名同为 `webook-<env>` | 同左 |
+
+两者**可混用**（同一个 compose project），比如 `make infra` 起中间件 + `./deploy.sh local up webook-core` 起单服务。
+
+### 命令
+
+```bash
+cd deploy
+
+make infra          # 数据面 6 个：mysql redis etcd kafka es mongo（--wait 等 healthcheck 通过才返回）
+make obs            # 观测面 8 个：prometheus grafana zipkin otel-collector + 4 个 exporter
+make obs-elk        # ELK（logstash/kibana/filebeat，profile=elk 门控，重量级 opt-in）
+make services       # 应用 12 个：逐一 build + up（gRPC 下游 → BFF → 异步 → 前端 → nginx）
+make service SVC=webook-core     # 单个服务（local 才 build，其余 env 直接 up）
+make all            # infra 然后 services（不含 obs）
+
+make status / make logs SVC=x / make stop / make down
+make help
+```
+
+### 常用姿势
+
+```bash
+make infra SVCS="webook-mysql webook-redis webook-etcd"   # 只起最小集，不碰 kafka/es/mongo
+make services ENV=dev                                     # 换环境（非 local 不 build，直接 up）
+make services WAIT_TIMEOUT=300                            # 构建慢的机器放宽健康等待
+```
+
+### 三个设计点
+
+- **`infra` 用 `--wait`**：应用起来时 mysql/kafka 必须已 healthy，否则建表 / consumer 连接失败只能靠 restart 兜底，日志噪音大且慢。
+- **`services` 逐个调用 `compose build`**：`COMPOSE_PARALLEL_LIMIT` 只约束 `up` 的并发、**管不到 `build`**，`--parallel` 已废弃——一次只喂一个 service 是唯一可靠的串行手段。任一服务失败即整体中断（fail fast）。
+- **`nginx` 不参与 build**：它没有 build context（只 pull/up），放在服务列表最后等上游就绪。
+
+### 数据库建表不在这里
+
+起完 `make infra` 后，建表 / 改表 / 开租户库走后端的迁移体系，不在 deploy 层：
+
+```bash
+cd ../webook && make -f mk/db.mk up      # 详见 webook/migrations/README.md
+```
 
 ---
 
@@ -671,7 +726,8 @@ deploy/
 ├── docker-compose.yaml              # 基础定义（业务 webook-core/chat/fe + 中间件 + 监控栈）
 ├── docker-compose.local.yaml        # local override：build 代码 + 暴露宿主端口
 ├── .env.{local,dev,staging,prod}(.example)
-├── deploy.sh                        # ./deploy.sh <local|dev|staging|prod>
+├── deploy.sh                        # ./deploy.sh <local|dev|staging|prod>（全量运维入口）
+├── Makefile                         # 低配路径：make infra / obs / obs-elk / services（应用逐一构建）
 ├── nginx/
 │   ├── nginx.conf                   # 主配置（JSON 日志、gzip、限流）
 │   └── conf.d/default.conf          # /api/chat/* → webook-chat / /api/* → webook-core / 其余 → fe

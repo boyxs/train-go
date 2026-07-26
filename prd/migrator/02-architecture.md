@@ -643,7 +643,7 @@ webook/                                     ← 主仓（module github.com/weboo
     ├── errs/                               # sentinel errors
     ├── ioc/                                # Wire Provider
     ├── config/                             # 五份 yaml（local/dev/staging/prod/test）
-    ├── scripts/migrator.sql                # 控制库 schema
+    │                                       # 控制库 schema 在 webook/migrations/migrator/
     ├── integration/                        # 集成测试（参考 webook/chat/integration）
     ├── wire.go
     ├── wire_gen.go
@@ -967,7 +967,7 @@ webook-migrator → MySQL.binlog（Canal 订阅）
 
 | 文件 | 改动 | 备注 |
 |------|------|------|
-| `webook/scripts/webook.sql` | `user` 表加 `nickname_v2 varchar(255) NOT NULL DEFAULT ''` 列 | DDL 即时（默认值不锁表） |
+| `webook/migrations/shared/` 新增迁移 | `user` 表加 `nickname_v2 varchar(255) NOT NULL DEFAULT ''` 列 | `make -f mk/db.mk create FAMILY=shared NAME=add_user_nickname_v2`；DDL 即时（默认值不锁表） |
 | `webook/internal/repository/dao/user.go` | `User` struct 加 `NicknameV2 string`；DAO 加 `UpdateLegacy` / `UpdateV2` 方法 | 双方法各写一字段 |
 | `webook/internal/repository/user.go` | `Update` 包成 `dualWriter.Write(ctx, "user_nickname_v2", ...)`；`FindById` 包 `switchReader.ChooseSide(...)` 决定读哪个字段 | 改 4 个方法 |
 | `webook/internal/domain/user.go` | `Nickname` 字段不变；DAO → Domain 映射在 repository 层处理 | 业务层零感知 |

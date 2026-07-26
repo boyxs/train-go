@@ -253,8 +253,8 @@ git push
 # 1. 创建独立控制库
 mysql -h db-host -e "CREATE DATABASE webook_migrator DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_0900_ai_ci"
 
-# 2. DDL 应用 5 张表（事先评审过，按 architecture.md §4.1）
-mysql -h db-host webook_migrator < webook/migrator/scripts/migrator.sql
+# 2. DDL 应用 5 张表（走迁移，非手工 SQL）
+cd webook && make -f mk/db.mk up FAMILY=migrator DB_HOST=db-host DB_USER=xx DB_PASS='yy'
 
 # 3. 部署 webook-migrator（按 deploy/.env.prod 配置 MIGRATOR_IMAGE_TAG）
 cd deploy

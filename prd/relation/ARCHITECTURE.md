@@ -68,7 +68,7 @@ CREATE TABLE `relation_block` (
 ) ENGINE=InnoDB CHARSET=utf8mb4 COMMENT='用户拉黑黑名单';
 ```
 
-DAO model 用 `autoCreateTime:milli`/`autoUpdateTime:milli`；`relation_follow`/`relation_block` 无 `soft_delete`（用 status/物理删）。DDL 同步 `relation/scripts/relation.sql`。
+DAO model 用 `autoCreateTime:milli`/`autoUpdateTime:milli`；`relation_follow`/`relation_block` 无 `soft_delete`（用 status/物理删）。DDL 真相源 `webook/migrations/shared/`。
 
 ### 1.2 核心查询
 
@@ -192,7 +192,7 @@ key = follower_id（同一关注者有序，利于未来 feed 写扩散按人聚
 | # | 任务 | 依赖 | 验收 |
 |---|------|------|------|
 | 1 | `relation.proto` + `make gen` | 无 | 生成 `api/gen/relation/v1` |
-| 2 | DAO model（3 表）+ `init_table` + `scripts/relation.sql` | 1 | AutoMigrate 通过 |
+| 2 | DAO model（3 表）+ `init_table` + DDL（当时落 `scripts/relation.sql`，2026-07-26 起真相源转 `webook/migrations/shared/`） | 1 | AutoMigrate 通过 |
 | 3 | DAO 查询：Follow/Unfollow（行锁翻转+计数 TX）/ ListFollowees/ListFollowers（游标）/ GetStats / BatchGetRelation / Block(级联 TX)/Unblock/ListBlocks | 2 | dao_test 全绿（幂等/并发/级联用例） |
 | 4 | cache：`RedisRelationCache`（stats key + jitter + present-only Lua） | 2 | cache_test |
 | 5 | repository：`CacheRelationRepository`（cache-aside + toDomain/toEntity） | 3,4 | repo_test |

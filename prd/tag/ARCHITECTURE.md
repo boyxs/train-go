@@ -267,7 +267,7 @@ message BizIdsResp{ repeated int64 ids=1; int64 total=2; } // ids 按 created_at
 core 侧 tag/search 的 BFF 从「适配层 + `SearchGatewayService`/`TagGatewayService` 聚合层」两层**折叠成一个 `GRPCSearchService`/`GRPCTagService`**，与既有 `GRPCCommentService`/`GRPCRelationService` 同构（持下游 client + aux svc、service 层聚合、单一 pb↔domain 映射点）。
 - **为何**：本仓 BFF 网关无 `Gateway` 命名先例，标准是 `GRPC{领域}Service`；`GRPCCommentService` 本身也硬钉 `biz="article"`——article 耦合在 core BFF 层是常态，不需另起模式。
 - **无环**：两个 impl 互相持对方的**裸 gRPC client**（非对方 Service 接口），如 `GRPCCommentService` 持 `intrSvc`，wire 构造无循环。
-- **article 耦合合规**：coding-rules #8「单业务服务（如 search 专搜 article_v1）可用业务名」。
+- **article 耦合合规**：coding-rules §9 Go 类型命名「单业务服务（如 search 专搜 article_v1）可用业务名」。
 
 ### F2. 搜索**不做 generic**：per-biz 打字化 + 共享基础设施
 「用户/对话搜索要做」**不等于**把 search 做成「归一化 doc + 通用 query + 配置」的强 generic——那是漏抽象。能归一的是存储形状，漏的是**相关性/查询语义**（article 向量 kNN、user 前缀 typeahead、comment 全文各不相同；user 硬套向量还白烧 embedding）。
