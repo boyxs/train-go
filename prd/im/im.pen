@@ -1,0 +1,4568 @@
+{
+  "version": "2.14",
+  "children": [
+    {
+      "type": "frame",
+      "id": "KoEbX",
+      "x": 0,
+      "y": 0,
+      "name": "ConvItem",
+      "reusable": true,
+      "width": 320,
+      "gap": 12,
+      "padding": [
+        12,
+        16
+      ],
+      "alignItems": "center",
+      "children": [
+        {
+          "type": "frame",
+          "id": "gQl5X",
+          "name": "Avatar",
+          "width": 44,
+          "height": 44,
+          "fill": "#6366F1",
+          "cornerRadius": 22,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "lMb4W",
+              "name": "AvatarTxt",
+              "fill": "#FFFFFF",
+              "content": "陈",
+              "fontFamily": "$font-body",
+              "fontSize": 16,
+              "fontWeight": "600"
+            },
+            {
+              "type": "ellipse",
+              "id": "nnSIN",
+              "layoutPosition": "absolute",
+              "x": 32,
+              "y": 32,
+              "name": "OnlineDot",
+              "fill": "$success",
+              "width": 12,
+              "height": 12,
+              "stroke": "#FFFFFF",
+              "strokeWidth": 2
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ctY2F",
+          "name": "Mid",
+          "width": "fill_container",
+          "layout": "vertical",
+          "gap": 3,
+          "children": [
+            {
+              "type": "text",
+              "id": "h41Np1",
+              "name": "Name",
+              "fill": "$text-primary",
+              "content": "陈一鸣",
+              "fontFamily": "$font-body",
+              "fontSize": 14,
+              "fontWeight": "600"
+            },
+            {
+              "type": "text",
+              "id": "y31JF",
+              "name": "Last",
+              "fill": "$text-tertiary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "最后一条消息",
+              "fontFamily": "$font-body",
+              "fontSize": 13,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Ny3jm",
+          "name": "Side",
+          "layout": "vertical",
+          "gap": 6,
+          "alignItems": "end",
+          "children": [
+            {
+              "type": "text",
+              "id": "S0uxB",
+              "name": "Time",
+              "fill": "$text-tertiary",
+              "content": "10:24",
+              "fontFamily": "$font-body",
+              "fontSize": 12,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "t2T9Dk",
+              "name": "Badge",
+              "height": 18,
+              "fill": "$error",
+              "cornerRadius": 9,
+              "padding": [
+                1,
+                6
+              ],
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Mh7EF",
+                  "name": "BadgeTxt",
+                  "fill": "#FFFFFF",
+                  "content": "2",
+                  "fontFamily": "$font-body",
+                  "fontSize": 11,
+                  "fontWeight": "600"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "RuNLa",
+      "x": 440,
+      "y": 0,
+      "name": "01-消息中心",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "$bg-page",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "DmfCX",
+          "name": "AppHeader",
+          "width": "fill_container",
+          "height": 64,
+          "fill": "$bg-card",
+          "stroke": "$border-light",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "padding": [
+            0,
+            24
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "gozLi",
+              "name": "HeaderLeft",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "lVBA4",
+                  "name": "Logo",
+                  "fill": "$primary",
+                  "content": "小微书",
+                  "fontFamily": "$font-body",
+                  "fontSize": 20,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "L4Asn3",
+                  "name": "Nav",
+                  "gap": 24,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "FRFyr",
+                      "name": "Nav首页",
+                      "fill": "$text-secondary",
+                      "content": "首页",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "It3as",
+                      "name": "Nav关注",
+                      "fill": "$text-secondary",
+                      "content": "关注",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "l0p0M",
+                      "name": "Nav文章",
+                      "fill": "$text-secondary",
+                      "content": "文章",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "OdCOu",
+                      "name": "Nav搜索",
+                      "fill": "$text-secondary",
+                      "content": "搜索",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "C36rn",
+                      "name": "Nav消息",
+                      "fill": "$primary",
+                      "content": "消息",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "E1teQ",
+              "name": "HeaderRight",
+              "gap": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PYObi",
+                  "name": "MsgIconBtn",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "$primary-bg",
+                  "cornerRadius": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "pUZ43",
+                      "name": "MsgIcon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "message-circle",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "S1DpuW",
+                      "layoutPosition": "absolute",
+                      "x": 24,
+                      "y": -4,
+                      "name": "HeaderBadge",
+                      "height": 18,
+                      "fill": "$error",
+                      "cornerRadius": 9,
+                      "padding": [
+                        1,
+                        5
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "FiTFV",
+                          "name": "HeaderBadgeTxt",
+                          "fill": "#FFFFFF",
+                          "content": "14",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "e9SIP",
+                  "name": "MeAvatar",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "$primary",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hj9Kj",
+                      "name": "MeAvatarTxt",
+                      "fill": "#FFFFFF",
+                      "content": "我",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "sOJcv",
+          "name": "Body",
+          "width": "fill_container",
+          "height": "fill_container",
+          "children": [
+            {
+              "type": "frame",
+              "id": "usG2f",
+              "name": "ConvPanel",
+              "width": 320,
+              "height": "fill_container",
+              "fill": "$bg-card",
+              "stroke": "$border-default",
+              "strokeWidth": {
+                "right": 1
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rfMxR",
+                  "name": "PanelHead",
+                  "width": "fill_container",
+                  "padding": [
+                    16,
+                    16,
+                    12,
+                    16
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "n2qXo",
+                      "name": "PanelTitle",
+                      "fill": "$text-primary",
+                      "content": "消息",
+                      "fontFamily": "$font-body",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Y9x6g",
+                      "name": "NewGroupBtn",
+                      "cornerRadius": 8,
+                      "stroke": "$border-default",
+                      "strokeWidth": 1,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Xs5wy",
+                          "name": "NewGroupTxt",
+                          "fill": "$primary",
+                          "content": "＋ 发起群聊",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "I6ZPQ",
+                  "name": "SearchWrap",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "padding": [
+                    0,
+                    16,
+                    12,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cqBh1",
+                      "name": "SearchBox",
+                      "width": "fill_container",
+                      "fill": "#F9FAFB",
+                      "cornerRadius": 8,
+                      "stroke": "$border-default",
+                      "strokeWidth": 1,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "eAoHO",
+                          "name": "SearchPh",
+                          "fill": "$text-tertiary",
+                          "content": "搜索会话",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LHxvw",
+                  "name": "ConvList",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "Jdkds",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-陈一鸣",
+                      "width": "fill_container",
+                      "fill": "$primary-bg",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#6366F1"
+                        },
+                        "lMb4W": {
+                          "content": "陈",
+                          "fill": "#FFFFFF"
+                        },
+                        "h41Np1": {
+                          "content": "陈一鸣"
+                        },
+                        "y31JF": {
+                          "content": "我待会儿把相关章节的链接发你"
+                        },
+                        "S0uxB": {
+                          "content": "10:24"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "LAnBJ",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-Go 后端交流群",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#F0FDFA"
+                        },
+                        "lMb4W": {
+                          "content": "群",
+                          "fill": "$primary"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "Go 后端交流群"
+                        },
+                        "y31JF": {
+                          "content": "李涛：大家帮忙看下这个 PR"
+                        },
+                        "S0uxB": {
+                          "content": "10:12"
+                        },
+                        "Mh7EF": {
+                          "content": "12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "KGnWg",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-林小雨",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#D97706"
+                        },
+                        "lMb4W": {
+                          "content": "林",
+                          "fill": "#FFFFFF"
+                        },
+                        "h41Np1": {
+                          "content": "林小雨"
+                        },
+                        "y31JF": {
+                          "content": "谢谢你的收藏！"
+                        },
+                        "S0uxB": {
+                          "content": "昨天"
+                        },
+                        "Mh7EF": {
+                          "content": "2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "cARKa",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-王强",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#64748B"
+                        },
+                        "lMb4W": {
+                          "content": "王",
+                          "fill": "#FFFFFF"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "王强"
+                        },
+                        "y31JF": {
+                          "content": "下次再聊"
+                        },
+                        "S0uxB": {
+                          "content": "昨天"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "w8uDjq",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-张芳",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#DB2777"
+                        },
+                        "lMb4W": {
+                          "content": "张",
+                          "fill": "#FFFFFF"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "张芳"
+                        },
+                        "y31JF": {
+                          "content": "[文章] 微服务拆分实践"
+                        },
+                        "S0uxB": {
+                          "content": "周二"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "e1LYm",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-赵鹏",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#0891B2"
+                        },
+                        "lMb4W": {
+                          "content": "赵",
+                          "fill": "#FFFFFF"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "赵鹏"
+                        },
+                        "y31JF": {
+                          "content": "你好，想请教个问题"
+                        },
+                        "S0uxB": {
+                          "content": "06-18"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "hr66q",
+              "name": "ChatPane",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "soDSR",
+                  "name": "ChatHead",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$bg-card",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    0,
+                    24
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "JWl9N",
+                      "name": "ChatHeadL",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "w66FzD",
+                          "name": "ChatTitle",
+                          "fill": "$text-primary",
+                          "content": "陈一鸣",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "bnP7y",
+                          "name": "ChatSub",
+                          "fill": "$primary",
+                          "content": "正在输入…",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "icon",
+                      "id": "eHZXh",
+                      "name": "ChatMore",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "ellipsis",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B8Fgm",
+                  "name": "MsgArea",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": [
+                    20,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "RZKFv",
+                      "name": "DivRow",
+                      "width": "fill_container",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "weND2",
+                          "name": "DivPill",
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 10,
+                          "padding": [
+                            2,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "S0MUV9",
+                              "name": "DivTxt",
+                              "fill": "$text-tertiary",
+                              "content": "今天 10:20",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X3qzI",
+                      "name": "RowL",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "MQZkM",
+                          "name": "MsgL",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "KhX2u",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#6366F1",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Qq2y3",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "陈",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fmgGK",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "CDl1t",
+                                  "name": "Bubble",
+                                  "fill": "$bg-card",
+                                  "cornerRadius": [
+                                    4,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "stroke": "$border-default",
+                                  "strokeWidth": 1,
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "nOSXn",
+                                      "name": "BubbleTxt",
+                                      "fill": "$text-primary",
+                                      "content": "你好，看了你写的《Go 并发模式实战》，受益很多！",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "vNqkp",
+                                  "name": "MsgMeta",
+                                  "fill": "$text-tertiary",
+                                  "content": "10:20",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JUgb3",
+                      "name": "RowL",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GWAgY",
+                          "name": "MsgL",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "mxzwq",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#6366F1",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NEkHY",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "陈",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fAYeJ",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "d0A8y",
+                                  "name": "Bubble",
+                                  "fill": "$bg-card",
+                                  "cornerRadius": [
+                                    4,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "stroke": "$border-default",
+                                  "strokeWidth": 1,
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "IFXpw",
+                                      "name": "BubbleTxt",
+                                      "fill": "$text-primary",
+                                      "content": "有个问题想请教：errgroup 和 WaitGroup 应该怎么选？",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Kc6GR",
+                                  "name": "MsgMeta",
+                                  "fill": "$text-tertiary",
+                                  "content": "10:21",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Q2CIL0",
+                      "name": "RowR",
+                      "width": "fill_container",
+                      "justifyContent": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NUbcu",
+                          "name": "MsgR",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "TIuuc",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "UGB6p",
+                                  "name": "Bubble",
+                                  "fill": "$primary",
+                                  "cornerRadius": [
+                                    12,
+                                    4,
+                                    12,
+                                    12
+                                  ],
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "DevNp",
+                                      "name": "BubbleTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "谢谢支持！简单说：需要错误传播和统一取消就用 errgroup，纯等待用 WaitGroup 就够了。",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "XY0Ee",
+                                  "name": "MetaRow",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "s7GrN",
+                                      "name": "MetaTime",
+                                      "fill": "$text-tertiary",
+                                      "content": "10:22 ·",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "YCjxs",
+                                      "name": "MetaState",
+                                      "fill": "$primary",
+                                      "content": "已读",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FOJ4A",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "$primary",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CdDMV",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "我",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "O71hk",
+                      "name": "RowR",
+                      "width": "fill_container",
+                      "justifyContent": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "YoqPj",
+                          "name": "MsgR",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "m4dGm0",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "XzAZf",
+                                  "name": "Bubble",
+                                  "fill": "$primary",
+                                  "cornerRadius": [
+                                    12,
+                                    4,
+                                    12,
+                                    12
+                                  ],
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "O8EpCr",
+                                      "name": "BubbleTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "我待会儿把相关章节的链接发你",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "E0iyN",
+                                  "name": "MetaRow",
+                                  "gap": 4,
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "M1tG1",
+                                      "name": "MetaTime",
+                                      "fill": "$text-tertiary",
+                                      "content": "10:24 ·",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "xXTPk",
+                                      "name": "MetaState",
+                                      "fill": "$text-tertiary",
+                                      "content": "已送达",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 11,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "e2EpQU",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "$primary",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "x256xd",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "我",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JZSuz",
+                      "name": "RowFail",
+                      "width": "fill_container",
+                      "justifyContent": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "m8zee3",
+                          "name": "MsgFail",
+                          "gap": 10,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "JQWVb",
+                              "name": "FailMark",
+                              "width": 18,
+                              "height": 18,
+                              "fill": "$error",
+                              "cornerRadius": 9,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "glQaI",
+                                  "name": "FailTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "!",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "700"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Lb6jU",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "T7dxw",
+                                  "name": "Bubble",
+                                  "opacity": 0.65,
+                                  "fill": "$primary",
+                                  "cornerRadius": [
+                                    12,
+                                    4,
+                                    12,
+                                    12
+                                  ],
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "srXlB",
+                                      "name": "BubbleTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "对了，这是文中 demo 的仓库地址",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "AUYLh",
+                                  "name": "FailMeta",
+                                  "fill": "$error",
+                                  "content": "发送失败，点击重发",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "QCwK9",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "$primary",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "LXOOU",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "我",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "wGNTp",
+                      "name": "RowTyping",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "k1GSTJ",
+                          "name": "MsgTyping",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "KMfzf",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#6366F1",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CeBOd",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "陈",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "eoPKV",
+                              "name": "TypingBubble",
+                              "fill": "$bg-card",
+                              "cornerRadius": [
+                                4,
+                                12,
+                                12,
+                                12
+                              ],
+                              "stroke": "$border-default",
+                              "strokeWidth": 1,
+                              "gap": 4,
+                              "padding": 14,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "p70Aab",
+                                  "name": "Dot1",
+                                  "fill": "$text-tertiary",
+                                  "width": 6,
+                                  "height": 6
+                                },
+                                {
+                                  "type": "ellipse",
+                                  "id": "sV8c6",
+                                  "name": "Dot2",
+                                  "fill": "$text-tertiary",
+                                  "width": 6,
+                                  "height": 6
+                                },
+                                {
+                                  "type": "ellipse",
+                                  "id": "Kb3gZ",
+                                  "name": "Dot3",
+                                  "fill": "$text-tertiary",
+                                  "width": 6,
+                                  "height": 6
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GqodY",
+                  "name": "InputBar",
+                  "width": "fill_container",
+                  "fill": "$bg-card",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    12,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "wUU6P",
+                      "name": "InputPh",
+                      "fill": "$text-tertiary",
+                      "content": "输入消息，Enter 发送 / Shift+Enter 换行",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D9VaOi",
+                      "name": "InputActions",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "zFGJd",
+                          "name": "CharCount",
+                          "fill": "$text-tertiary",
+                          "content": "0 / 2000",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "eN8vK",
+                          "name": "SendBtn",
+                          "fill": "$primary",
+                          "cornerRadius": 8,
+                          "padding": [
+                            8,
+                            24
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "r3Smxk",
+                              "name": "SendTxt",
+                              "fill": "#FFFFFF",
+                              "content": "发送",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "iVCaL",
+      "x": 2000,
+      "y": 0,
+      "name": "02-群聊窗口",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "$bg-page",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "o4eT3X",
+          "name": "AppHeader",
+          "width": "fill_container",
+          "height": 64,
+          "fill": "$bg-card",
+          "stroke": "$border-light",
+          "strokeWidth": {
+            "bottom": 1
+          },
+          "padding": [
+            0,
+            24
+          ],
+          "justifyContent": "space_between",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "JaVZp",
+              "name": "HeaderLeft",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "lnHrQ",
+                  "name": "Logo",
+                  "fill": "$primary",
+                  "content": "小微书",
+                  "fontFamily": "$font-body",
+                  "fontSize": 20,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "OXlVu",
+                  "name": "Nav",
+                  "gap": 24,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "bEbel",
+                      "name": "Nav首页",
+                      "fill": "$text-secondary",
+                      "content": "首页",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MD4Fl",
+                      "name": "Nav关注",
+                      "fill": "$text-secondary",
+                      "content": "关注",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "WGK7Z",
+                      "name": "Nav文章",
+                      "fill": "$text-secondary",
+                      "content": "文章",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "sSSVO",
+                      "name": "Nav搜索",
+                      "fill": "$text-secondary",
+                      "content": "搜索",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "l82w3",
+                      "name": "Nav消息",
+                      "fill": "$primary",
+                      "content": "消息",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XF5tk",
+              "name": "HeaderRight",
+              "gap": 20,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "S08jw",
+                  "name": "MsgIconBtn",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "$primary-bg",
+                  "cornerRadius": 8,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "i6IXl",
+                      "name": "MsgIcon",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "message-circle",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "VrMOn",
+                      "layoutPosition": "absolute",
+                      "x": 24,
+                      "y": -4,
+                      "name": "HeaderBadge",
+                      "height": 18,
+                      "fill": "$error",
+                      "cornerRadius": 9,
+                      "padding": [
+                        1,
+                        5
+                      ],
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "blod6",
+                          "name": "HeaderBadgeTxt",
+                          "fill": "#FFFFFF",
+                          "content": "2",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "R16L3",
+                  "name": "MeAvatar",
+                  "width": 36,
+                  "height": 36,
+                  "fill": "$primary",
+                  "cornerRadius": 18,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sYR0e",
+                      "name": "MeAvatarTxt",
+                      "fill": "#FFFFFF",
+                      "content": "我",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "DYvcB",
+          "name": "Body",
+          "width": "fill_container",
+          "height": "fill_container",
+          "children": [
+            {
+              "type": "frame",
+              "id": "oXs9c",
+              "name": "ConvPanel",
+              "width": 320,
+              "height": "fill_container",
+              "fill": "$bg-card",
+              "stroke": "$border-default",
+              "strokeWidth": {
+                "right": 1
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "PVIXW",
+                  "name": "PanelHead",
+                  "width": "fill_container",
+                  "padding": [
+                    16,
+                    16,
+                    12,
+                    16
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Lozq9",
+                      "name": "PanelTitle",
+                      "fill": "$text-primary",
+                      "content": "消息",
+                      "fontFamily": "$font-body",
+                      "fontSize": 20,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aUfFK",
+                      "name": "NewGroupBtn",
+                      "cornerRadius": 8,
+                      "stroke": "$border-default",
+                      "strokeWidth": 1,
+                      "padding": [
+                        5,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "x6Cy3G",
+                          "name": "NewGroupTxt",
+                          "fill": "$primary",
+                          "content": "＋ 发起群聊",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lZktV",
+                  "name": "SearchWrap",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "padding": [
+                    0,
+                    16,
+                    12,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "S6WqCC",
+                      "name": "SearchBox",
+                      "width": "fill_container",
+                      "fill": "#F9FAFB",
+                      "cornerRadius": 8,
+                      "stroke": "$border-default",
+                      "strokeWidth": 1,
+                      "padding": [
+                        8,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "kibvz",
+                          "name": "SearchPh",
+                          "fill": "$text-tertiary",
+                          "content": "搜索会话",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tIqLs",
+                  "name": "ConvList",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "dBJiJ",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-陈一鸣",
+                      "width": "fill_container",
+                      "fill": "#FFFFFF00",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#6366F1"
+                        },
+                        "lMb4W": {
+                          "content": "陈",
+                          "fill": "#FFFFFF"
+                        },
+                        "h41Np1": {
+                          "content": "陈一鸣"
+                        },
+                        "y31JF": {
+                          "content": "我待会儿把相关章节的链接发你"
+                        },
+                        "S0uxB": {
+                          "content": "10:24"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "KaDkz",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-Go 后端交流群",
+                      "width": "fill_container",
+                      "fill": "$primary-bg",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#F0FDFA"
+                        },
+                        "lMb4W": {
+                          "content": "群",
+                          "fill": "$primary"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "Go 后端交流群"
+                        },
+                        "y31JF": {
+                          "content": "我：可以先看 errgroup 那篇"
+                        },
+                        "S0uxB": {
+                          "content": "11:02"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        },
+                        "Mh7EF": {
+                          "content": "12"
+                        }
+                      }
+                    },
+                    {
+                      "id": "zEd3Q",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-林小雨",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#D97706"
+                        },
+                        "lMb4W": {
+                          "content": "林",
+                          "fill": "#FFFFFF"
+                        },
+                        "h41Np1": {
+                          "content": "林小雨"
+                        },
+                        "y31JF": {
+                          "content": "谢谢你的收藏！"
+                        },
+                        "S0uxB": {
+                          "content": "昨天"
+                        },
+                        "Mh7EF": {
+                          "content": "2"
+                        }
+                      }
+                    },
+                    {
+                      "id": "c04zl",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-王强",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#64748B"
+                        },
+                        "lMb4W": {
+                          "content": "王",
+                          "fill": "#FFFFFF"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "王强"
+                        },
+                        "y31JF": {
+                          "content": "下次再聊"
+                        },
+                        "S0uxB": {
+                          "content": "昨天"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "VCyGg",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-张芳",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#DB2777"
+                        },
+                        "lMb4W": {
+                          "content": "张",
+                          "fill": "#FFFFFF"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "张芳"
+                        },
+                        "y31JF": {
+                          "content": "[文章] 微服务拆分实践"
+                        },
+                        "S0uxB": {
+                          "content": "周二"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "HDjjZ",
+                      "type": "ref",
+                      "ref": "KoEbX",
+                      "name": "Conv-赵鹏",
+                      "width": "fill_container",
+                      "descendants": {
+                        "gQl5X": {
+                          "fill": "#0891B2"
+                        },
+                        "lMb4W": {
+                          "content": "赵",
+                          "fill": "#FFFFFF"
+                        },
+                        "nnSIN": {
+                          "enabled": false
+                        },
+                        "h41Np1": {
+                          "content": "赵鹏"
+                        },
+                        "y31JF": {
+                          "content": "你好，想请教个问题"
+                        },
+                        "S0uxB": {
+                          "content": "06-18"
+                        },
+                        "t2T9Dk": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "DkAio",
+              "name": "ChatPane",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "D7GMG",
+                  "name": "ChatHead",
+                  "width": "fill_container",
+                  "height": 64,
+                  "fill": "$bg-card",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    0,
+                    24
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "qT8LF",
+                      "name": "ChatHeadL",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Q1qwAw",
+                          "name": "ChatTitle",
+                          "fill": "$text-primary",
+                          "content": "Go 后端交流群",
+                          "fontFamily": "$font-body",
+                          "fontSize": 16,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "dJcg5",
+                          "name": "ChatSub",
+                          "fill": "$text-tertiary",
+                          "content": "5 名成员 · 3 人在线",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "L7C3G",
+                      "name": "MemberToggle",
+                      "cornerRadius": 8,
+                      "stroke": "$border-default",
+                      "strokeWidth": 1,
+                      "padding": [
+                        5,
+                        12
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cskd5",
+                          "name": "MemberToggleTxt",
+                          "fill": "$text-secondary",
+                          "content": "成员 ›",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LaGsA",
+                  "name": "MsgArea",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": [
+                    20,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "O6zukp",
+                      "name": "SysRow",
+                      "width": "fill_container",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "TGXjB",
+                          "name": "SysPill",
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 10,
+                          "padding": [
+                            2,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "kOtGh",
+                              "name": "SysTxt",
+                              "fill": "$text-tertiary",
+                              "content": "今天 10:55",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "bej22",
+                      "name": "SysRow",
+                      "width": "fill_container",
+                      "justifyContent": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Y72kT",
+                          "name": "SysPill",
+                          "fill": "#E5E7EB",
+                          "cornerRadius": 10,
+                          "padding": [
+                            2,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "u6t8Bh",
+                              "name": "SysTxt",
+                              "fill": "$text-tertiary",
+                              "content": "王强 邀请 林小雨 加入了群聊",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "U4lKV",
+                      "name": "RowL",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "w0U10",
+                          "name": "MsgL",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "gFVze",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#64748B",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "L5URjK",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "李",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "D8bzD",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "oQYBu",
+                                  "name": "Sender",
+                                  "fill": "$text-secondary",
+                                  "content": "李涛",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "j6456l",
+                                  "name": "Bubble",
+                                  "fill": "$bg-card",
+                                  "cornerRadius": [
+                                    4,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "stroke": "$border-default",
+                                  "strokeWidth": 1,
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "J7ePut",
+                                      "name": "BubbleTxt",
+                                      "fill": "$text-primary",
+                                      "content": "大家帮忙看下这个 PR，改了 repository 层的缓存回填逻辑",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "v9h3sv",
+                                  "name": "MsgMeta",
+                                  "fill": "$text-tertiary",
+                                  "content": "10:56",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "eRhOe",
+                      "name": "RowL",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "o7MK4",
+                          "name": "MsgL",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "LrJnU",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#6366F1",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Gr3h0",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "陈",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kKhEc",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hCdoT",
+                                  "name": "Sender",
+                                  "fill": "$text-secondary",
+                                  "content": "陈一鸣",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "kc0d3",
+                                  "name": "Bubble",
+                                  "fill": "$bg-card",
+                                  "cornerRadius": [
+                                    4,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "stroke": "$border-default",
+                                  "strokeWidth": 1,
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ckccB",
+                                      "name": "BubbleTxt",
+                                      "fill": "$text-primary",
+                                      "content": "TTL 记得加 jitter，上次雪崩就是这个原因",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "dqLiO",
+                                  "name": "MsgMeta",
+                                  "fill": "$text-tertiary",
+                                  "content": "10:58",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "dzHg8",
+                      "name": "RowL",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "lmSlE",
+                          "name": "MsgL",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Lvdbo",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "#D97706",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "msFZb",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "林",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "bFVkh",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "V0h2B",
+                                  "name": "Sender",
+                                  "fill": "$text-secondary",
+                                  "content": "林小雨",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "qdLMM",
+                                  "name": "Bubble",
+                                  "fill": "$bg-card",
+                                  "cornerRadius": [
+                                    4,
+                                    12,
+                                    12,
+                                    12
+                                  ],
+                                  "stroke": "$border-default",
+                                  "strokeWidth": 1,
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "v4kBo",
+                                      "name": "BubbleTxt",
+                                      "fill": "$text-primary",
+                                      "content": "有推荐的入门资料吗？刚开始看缓存这块",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zbyuz",
+                                  "name": "MsgMeta",
+                                  "fill": "$text-tertiary",
+                                  "content": "11:00",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KMNA6",
+                      "name": "RowR",
+                      "width": "fill_container",
+                      "justifyContent": "end",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "U8RPh",
+                          "name": "MsgR",
+                          "gap": 10,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "qhulA",
+                              "name": "MsgCol",
+                              "layout": "vertical",
+                              "gap": 4,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "J7XfwR",
+                                  "name": "Bubble",
+                                  "fill": "$primary",
+                                  "cornerRadius": [
+                                    12,
+                                    4,
+                                    12,
+                                    12
+                                  ],
+                                  "padding": [
+                                    10,
+                                    14
+                                  ],
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "MOuDl",
+                                      "name": "BubbleTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "可以先看 errgroup 那篇，里面有 Cache-Aside 的完整示例",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "J9kMgb",
+                                  "name": "MsgMeta",
+                                  "fill": "$text-tertiary",
+                                  "content": "11:02",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VHs6u",
+                              "name": "MsgAvatar",
+                              "width": 36,
+                              "height": 36,
+                              "fill": "$primary",
+                              "cornerRadius": 18,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "kplVT",
+                                  "name": "MsgAvatarTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "我",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 13,
+                                  "fontWeight": "600"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "sx6P5",
+                  "name": "InputBar",
+                  "width": "fill_container",
+                  "fill": "$bg-card",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    12,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "yKwn6",
+                      "name": "InputPh",
+                      "fill": "$text-tertiary",
+                      "content": "输入消息，Enter 发送 / Shift+Enter 换行",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "TE1zw",
+                      "name": "InputActions",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "justifyContent": "end",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "n0Cdz",
+                          "name": "CharCount",
+                          "fill": "$text-tertiary",
+                          "content": "0 / 2000",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "auMcU",
+                          "name": "SendBtn",
+                          "fill": "$primary",
+                          "cornerRadius": 8,
+                          "padding": [
+                            8,
+                            24
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yuAiL",
+                              "name": "SendTxt",
+                              "fill": "#FFFFFF",
+                              "content": "发送",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Z1Oo9",
+              "name": "MemberPanel",
+              "width": 240,
+              "height": "fill_container",
+              "fill": "$bg-card",
+              "stroke": "$border-default",
+              "strokeWidth": {
+                "left": 1
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "RnkSE",
+                  "name": "MemberHead",
+                  "width": "fill_container",
+                  "padding": 16,
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "g0iY5",
+                      "name": "MemberHeadTxt",
+                      "fill": "$text-primary",
+                      "content": "群成员（5）",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "sAG2V",
+                      "name": "InviteBtn",
+                      "cornerRadius": 8,
+                      "stroke": "$primary",
+                      "strokeWidth": 1,
+                      "padding": [
+                        3,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "aicBl",
+                          "name": "InviteTxt",
+                          "fill": "$primary",
+                          "content": "＋ 邀请",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "W69RnK",
+                  "name": "MemberList",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xFKJ2",
+                      "name": "Member-我",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NNxUT",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#0D9488",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "r2VZ0",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "我",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "lDvl6",
+                              "layoutPosition": "absolute",
+                              "x": 22,
+                              "y": 22,
+                              "name": "MDot",
+                              "fill": "$success",
+                              "width": 10,
+                              "height": 10,
+                              "stroke": "#FFFFFF",
+                              "strokeWidth": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ei5pK",
+                          "name": "MNameWrap",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "D1TDU",
+                              "name": "MName",
+                              "fill": "$text-primary",
+                              "content": "我",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "hi7BL",
+                              "name": "OwnerTag",
+                              "fill": "$primary-bg",
+                              "cornerRadius": 10,
+                              "stroke": "#99F6E4",
+                              "strokeWidth": 1,
+                              "padding": [
+                                1,
+                                6
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mptU9",
+                                  "name": "OwnerTagTxt",
+                                  "fill": "$primary",
+                                  "content": "群主",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "KHVkk",
+                      "name": "Member-陈一鸣",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "LbK0D",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#6366F1",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "CVZtM",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "陈",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "vYEan",
+                              "layoutPosition": "absolute",
+                              "x": 22,
+                              "y": 22,
+                              "name": "MDot",
+                              "fill": "$success",
+                              "width": 10,
+                              "height": 10,
+                              "stroke": "#FFFFFF",
+                              "strokeWidth": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "r2SSV",
+                          "name": "MNameWrap",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hwjix",
+                              "name": "MName",
+                              "fill": "$text-primary",
+                              "content": "陈一鸣",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "uOhky",
+                      "name": "Member-林小雨",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "kkSIv",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#D97706",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dcweg",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "林",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "ellipse",
+                              "id": "nG8Ul",
+                              "layoutPosition": "absolute",
+                              "x": 22,
+                              "y": 22,
+                              "name": "MDot",
+                              "fill": "$success",
+                              "width": 10,
+                              "height": 10,
+                              "stroke": "#FFFFFF",
+                              "strokeWidth": 2
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "h9ACwF",
+                          "name": "MNameWrap",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "O9vqDX",
+                              "name": "MName",
+                              "fill": "$text-primary",
+                              "content": "林小雨",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "g1UbT",
+                      "name": "Member-李涛",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GXjoc",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#64748B",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "YEiCN",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "李",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "bjWzn",
+                          "name": "MNameWrap",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Sm6l8",
+                              "name": "MName",
+                              "fill": "$text-primary",
+                              "content": "李涛",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "r3paNW",
+                      "name": "Member-王强",
+                      "width": "fill_container",
+                      "gap": 10,
+                      "padding": [
+                        8,
+                        16
+                      ],
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "H2DUL",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#DB2777",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "y9nnfP",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "王",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "qf4MV",
+                          "name": "MNameWrap",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "v8SewE",
+                              "name": "MName",
+                              "fill": "$text-primary",
+                              "content": "王强",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "z0Tucl",
+      "x": 3560,
+      "y": 0,
+      "name": "03-发起群聊",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "$bg-page",
+      "layout": "none",
+      "children": [
+        {
+          "type": "rectangle",
+          "id": "W7XLqQ",
+          "x": 0,
+          "y": 0,
+          "name": "DimHeader",
+          "fill": "$bg-card",
+          "width": 1440,
+          "height": 64
+        },
+        {
+          "type": "rectangle",
+          "id": "o6ebi",
+          "x": 0,
+          "y": 64,
+          "name": "DimPanel",
+          "fill": "$bg-card",
+          "width": 320,
+          "height": 836
+        },
+        {
+          "type": "frame",
+          "id": "EIMsh",
+          "x": 0,
+          "y": 0,
+          "name": "Mask",
+          "width": 1440,
+          "height": 900,
+          "fill": "#00000073",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "hxm3K",
+              "name": "Modal",
+              "clip": true,
+              "width": 520,
+              "fill": "$bg-card",
+              "cornerRadius": 12,
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "nUyZh",
+                  "name": "ModalHead",
+                  "width": "fill_container",
+                  "padding": [
+                    20,
+                    24,
+                    0,
+                    24
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "APeAj",
+                      "name": "ModalTitle",
+                      "fill": "$text-primary",
+                      "content": "发起群聊",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "A6RdBQ",
+                      "name": "ModalClose",
+                      "width": 18,
+                      "height": 18,
+                      "icon": "x",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B6DBkf",
+                  "name": "ModalBody",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": [
+                    20,
+                    24
+                  ],
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "hS0AW",
+                      "name": "FieldName",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "z2xFv",
+                          "name": "FieldNameLabel",
+                          "fill": "$text-primary",
+                          "content": "群名称",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "O2p2td",
+                          "name": "FieldNameInput",
+                          "width": "fill_container",
+                          "cornerRadius": 8,
+                          "stroke": "$border-default",
+                          "strokeWidth": 1,
+                          "padding": [
+                            9,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "G2YS9I",
+                              "name": "FieldNameVal",
+                              "fill": "$text-primary",
+                              "content": "Go 后端交流群",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "n71ZOa",
+                      "name": "FieldMember",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "YBuff",
+                          "name": "FieldMemberLabel",
+                          "fill": "$text-primary",
+                          "content": "选择成员",
+                          "fontFamily": "$font-body",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "vwjZc",
+                          "name": "FieldMemberInput",
+                          "width": "fill_container",
+                          "cornerRadius": 8,
+                          "stroke": "$border-default",
+                          "strokeWidth": 1,
+                          "padding": [
+                            9,
+                            12
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "T9Ohaw",
+                              "name": "FieldMemberPh",
+                              "fill": "$text-tertiary",
+                              "content": "搜索昵称（默认展示我的关注 / 粉丝）",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "xNEvz",
+                      "name": "Picked",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Vkmqd",
+                          "name": "Chip-陈一鸣",
+                          "fill": "$primary-bg",
+                          "cornerRadius": 12,
+                          "stroke": "#99F6E4",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "wqc7N",
+                              "name": "ChipTxt",
+                              "fill": "$primary",
+                              "content": "陈一鸣  ✕",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "t7ctw",
+                          "name": "Chip-李涛",
+                          "fill": "$primary-bg",
+                          "cornerRadius": 12,
+                          "stroke": "#99F6E4",
+                          "strokeWidth": 1,
+                          "padding": [
+                            3,
+                            10
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "s1GD0a",
+                              "name": "ChipTxt",
+                              "fill": "$primary",
+                              "content": "李涛  ✕",
+                              "fontFamily": "$font-body",
+                              "fontSize": 13,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pICKj",
+                      "name": "CandSection",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "hCmj7",
+                          "name": "CandTitle",
+                          "fill": "$text-tertiary",
+                          "content": "我的关注 / 粉丝",
+                          "fontFamily": "$font-body",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VcCe1",
+                          "name": "CandList",
+                          "clip": true,
+                          "width": "fill_container",
+                          "cornerRadius": 8,
+                          "stroke": "$border-light",
+                          "strokeWidth": 1,
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "HwCwz",
+                              "name": "Cand-陈一鸣",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                14
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "pBNGE",
+                                  "name": "CAvatar",
+                                  "width": 36,
+                                  "height": 36,
+                                  "fill": "#6366F1",
+                                  "cornerRadius": 18,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "tV01N",
+                                      "name": "CAvatarTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "陈",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "f58B5z",
+                                  "name": "CMid",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "nb1cg",
+                                      "name": "CName",
+                                      "fill": "$text-primary",
+                                      "content": "陈一鸣",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "P0D8H",
+                                      "name": "CRel",
+                                      "fill": "$text-tertiary",
+                                      "content": "互相关注",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "J88qvO",
+                                  "name": "CheckOn",
+                                  "width": 18,
+                                  "height": 18,
+                                  "fill": "$primary",
+                                  "cornerRadius": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "mJXar",
+                                      "name": "CheckIcon",
+                                      "width": 12,
+                                      "height": 12,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "soHND",
+                              "name": "Cand-李涛",
+                              "width": "fill_container",
+                              "stroke": "$border-light",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                14
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "fTNi4",
+                                  "name": "CAvatar",
+                                  "width": 36,
+                                  "height": 36,
+                                  "fill": "#64748B",
+                                  "cornerRadius": 18,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ZLiYQ",
+                                      "name": "CAvatarTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "李",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "tmpyX",
+                                  "name": "CMid",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "XguQA",
+                                      "name": "CName",
+                                      "fill": "$text-primary",
+                                      "content": "李涛",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "XjtiA",
+                                      "name": "CRel",
+                                      "fill": "$text-tertiary",
+                                      "content": "互相关注",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "VLzEe",
+                                  "name": "CheckOn",
+                                  "width": 18,
+                                  "height": 18,
+                                  "fill": "$primary",
+                                  "cornerRadius": 4,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "AW3sq",
+                                      "name": "CheckIcon",
+                                      "width": 12,
+                                      "height": 12,
+                                      "icon": "check",
+                                      "library": "lucide",
+                                      "fill": "#FFFFFF"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XUCpJ",
+                              "name": "Cand-林小雨",
+                              "width": "fill_container",
+                              "stroke": "$border-light",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                14
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "PlpI7",
+                                  "name": "CAvatar",
+                                  "width": 36,
+                                  "height": 36,
+                                  "fill": "#D97706",
+                                  "cornerRadius": 18,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "wwcts",
+                                      "name": "CAvatarTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "林",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "PUbgN",
+                                  "name": "CMid",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ZFxwL",
+                                      "name": "CName",
+                                      "fill": "$text-primary",
+                                      "content": "林小雨",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "yW0e8",
+                                      "name": "CRel",
+                                      "fill": "$text-tertiary",
+                                      "content": "已关注",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "AiItW",
+                                  "name": "CheckOff",
+                                  "width": 18,
+                                  "height": 18,
+                                  "cornerRadius": 4,
+                                  "stroke": "#D1D5DB",
+                                  "strokeWidth": 1.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kr8Hp",
+                              "name": "Cand-王强",
+                              "width": "fill_container",
+                              "stroke": "$border-light",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                14
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "cA1Ib",
+                                  "name": "CAvatar",
+                                  "width": 36,
+                                  "height": 36,
+                                  "fill": "#DB2777",
+                                  "cornerRadius": 18,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "t5gOxg",
+                                      "name": "CAvatarTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "王",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "Nntxv",
+                                  "name": "CMid",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "BnpQz",
+                                      "name": "CName",
+                                      "fill": "$text-primary",
+                                      "content": "王强",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "ugBmG",
+                                      "name": "CRel",
+                                      "fill": "$text-tertiary",
+                                      "content": "粉丝",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "lxXsm",
+                                  "name": "CheckOff",
+                                  "width": 18,
+                                  "height": 18,
+                                  "cornerRadius": 4,
+                                  "stroke": "#D1D5DB",
+                                  "strokeWidth": 1.5
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Llsqj",
+                              "name": "Cand-张芳",
+                              "width": "fill_container",
+                              "stroke": "$border-light",
+                              "strokeWidth": {
+                                "top": 1
+                              },
+                              "gap": 12,
+                              "padding": [
+                                10,
+                                14
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "JFv1L",
+                                  "name": "CAvatar",
+                                  "width": 36,
+                                  "height": 36,
+                                  "fill": "#0891B2",
+                                  "cornerRadius": 18,
+                                  "justifyContent": "center",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "XBDgR",
+                                      "name": "CAvatarTxt",
+                                      "fill": "#FFFFFF",
+                                      "content": "张",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "x6WGhV",
+                                  "name": "CMid",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Ll6ol",
+                                      "name": "CName",
+                                      "fill": "$text-primary",
+                                      "content": "张芳",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 14,
+                                      "fontWeight": "normal"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "T7yItL",
+                                      "name": "CRel",
+                                      "fill": "$text-tertiary",
+                                      "content": "粉丝",
+                                      "fontFamily": "$font-body",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "aXHxd",
+                                  "name": "CheckOff",
+                                  "width": 18,
+                                  "height": 18,
+                                  "cornerRadius": 4,
+                                  "stroke": "#D1D5DB",
+                                  "strokeWidth": 1.5
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LLy2f",
+                  "name": "ModalFoot",
+                  "width": "fill_container",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "padding": [
+                    16,
+                    24
+                  ],
+                  "justifyContent": "space_between",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "kBeNR",
+                      "name": "FootHint",
+                      "fill": "$text-tertiary",
+                      "content": "已选 2 人（含自己 3/50）",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "OgCeS",
+                      "name": "FootBtns",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "x5O3e",
+                          "name": "CancelBtn",
+                          "cornerRadius": 8,
+                          "stroke": "$border-default",
+                          "strokeWidth": 1,
+                          "padding": [
+                            8,
+                            20
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "G3AIVE",
+                              "name": "CancelTxt",
+                              "fill": "$text-secondary",
+                              "content": "取消",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "R0Zpvs",
+                          "name": "CreateBtn",
+                          "fill": "$primary",
+                          "cornerRadius": 8,
+                          "padding": [
+                            8,
+                            20
+                          ],
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vVmq5",
+                              "name": "CreateTxt",
+                              "fill": "#FFFFFF",
+                              "content": "创建群聊",
+                              "fontFamily": "$font-body",
+                              "fontSize": 14,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "FnjRl",
+      "x": 5120,
+      "y": 0,
+      "name": "04-移动端",
+      "fill": "#E5E7EB",
+      "gap": 60,
+      "padding": 40,
+      "children": [
+        {
+          "type": "frame",
+          "id": "pwNdL",
+          "name": "PhoneA-会话列表",
+          "clip": true,
+          "width": 375,
+          "height": 760,
+          "fill": "$bg-card",
+          "cornerRadius": 24,
+          "stroke": "#1A1A1A",
+          "strokeWidth": 8,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "jhPZV",
+              "name": "MHeaderA",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$bg-card",
+              "stroke": "$border-light",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "zRMYR",
+                  "name": "MTitleA",
+                  "fill": "$text-primary",
+                  "content": "消息",
+                  "fontFamily": "$font-body",
+                  "fontSize": 17,
+                  "fontWeight": "700"
+                },
+                {
+                  "type": "frame",
+                  "id": "zpvfN",
+                  "name": "MGroupBtn",
+                  "cornerRadius": 8,
+                  "stroke": "$border-default",
+                  "strokeWidth": 1,
+                  "padding": [
+                    4,
+                    8
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "F99Zu",
+                      "name": "MGroupTxt",
+                      "fill": "$primary",
+                      "content": "＋ 群聊",
+                      "fontFamily": "$font-body",
+                      "fontSize": 12,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "rCQYi",
+              "name": "MConvList",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "MBBY8",
+                  "type": "ref",
+                  "ref": "KoEbX",
+                  "name": "MConv-陈一鸣",
+                  "width": "fill_container",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "descendants": {
+                    "gQl5X": {
+                      "fill": "#6366F1"
+                    },
+                    "lMb4W": {
+                      "content": "陈",
+                      "fill": "#FFFFFF"
+                    },
+                    "h41Np1": {
+                      "content": "陈一鸣"
+                    },
+                    "y31JF": {
+                      "content": "我待会儿把相关章节的链接发你"
+                    },
+                    "S0uxB": {
+                      "content": "10:24"
+                    },
+                    "t2T9Dk": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "J4ccy",
+                  "type": "ref",
+                  "ref": "KoEbX",
+                  "name": "MConv-Go 后端交流群",
+                  "width": "fill_container",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "descendants": {
+                    "gQl5X": {
+                      "fill": "#F0FDFA"
+                    },
+                    "lMb4W": {
+                      "content": "群",
+                      "fill": "$primary"
+                    },
+                    "nnSIN": {
+                      "enabled": false
+                    },
+                    "h41Np1": {
+                      "content": "Go 后端交流群"
+                    },
+                    "y31JF": {
+                      "content": "李涛：大家帮忙看下这个 PR"
+                    },
+                    "S0uxB": {
+                      "content": "10:12"
+                    },
+                    "Mh7EF": {
+                      "content": "12"
+                    }
+                  }
+                },
+                {
+                  "id": "zgzFy",
+                  "type": "ref",
+                  "ref": "KoEbX",
+                  "name": "MConv-林小雨",
+                  "width": "fill_container",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "descendants": {
+                    "gQl5X": {
+                      "fill": "#D97706"
+                    },
+                    "lMb4W": {
+                      "content": "林",
+                      "fill": "#FFFFFF"
+                    },
+                    "h41Np1": {
+                      "content": "林小雨"
+                    },
+                    "y31JF": {
+                      "content": "谢谢你的收藏！"
+                    },
+                    "S0uxB": {
+                      "content": "昨天"
+                    },
+                    "Mh7EF": {
+                      "content": "2"
+                    }
+                  }
+                },
+                {
+                  "id": "KlJ1i",
+                  "type": "ref",
+                  "ref": "KoEbX",
+                  "name": "MConv-王强",
+                  "width": "fill_container",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "descendants": {
+                    "gQl5X": {
+                      "fill": "#64748B"
+                    },
+                    "lMb4W": {
+                      "content": "王",
+                      "fill": "#FFFFFF"
+                    },
+                    "nnSIN": {
+                      "enabled": false
+                    },
+                    "h41Np1": {
+                      "content": "王强"
+                    },
+                    "y31JF": {
+                      "content": "下次再聊"
+                    },
+                    "S0uxB": {
+                      "content": "昨天"
+                    },
+                    "t2T9Dk": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "RUbNV",
+                  "type": "ref",
+                  "ref": "KoEbX",
+                  "name": "MConv-张芳",
+                  "width": "fill_container",
+                  "stroke": "$border-light",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "descendants": {
+                    "gQl5X": {
+                      "fill": "#DB2777"
+                    },
+                    "lMb4W": {
+                      "content": "张",
+                      "fill": "#FFFFFF"
+                    },
+                    "nnSIN": {
+                      "enabled": false
+                    },
+                    "h41Np1": {
+                      "content": "张芳"
+                    },
+                    "y31JF": {
+                      "content": "[文章] 微服务拆分实践"
+                    },
+                    "S0uxB": {
+                      "content": "周二"
+                    },
+                    "t2T9Dk": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "GvHm2",
+          "name": "PhoneB-聊天窗",
+          "clip": true,
+          "width": 375,
+          "height": 760,
+          "fill": "$bg-page",
+          "cornerRadius": 24,
+          "stroke": "#1A1A1A",
+          "strokeWidth": 8,
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "G8v1f",
+              "name": "MHeaderB",
+              "width": "fill_container",
+              "height": 52,
+              "fill": "$bg-card",
+              "stroke": "$border-light",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "gap": 8,
+              "padding": [
+                0,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "LFKsW",
+                  "name": "BackIcon",
+                  "width": 22,
+                  "height": 22,
+                  "icon": "chevron-left",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                },
+                {
+                  "type": "frame",
+                  "id": "GDcB0",
+                  "name": "PeerInfo",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 1,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "bMxry",
+                      "name": "PeerName",
+                      "fill": "$text-primary",
+                      "content": "陈一鸣",
+                      "fontFamily": "$font-body",
+                      "fontSize": 16,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "i6Ma4",
+                      "name": "PeerStatus",
+                      "fill": "$success",
+                      "content": "● 在线",
+                      "fontFamily": "$font-body",
+                      "fontSize": 11,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "icon",
+                  "id": "M0tP3",
+                  "name": "MoreIcon",
+                  "width": 18,
+                  "height": 18,
+                  "icon": "ellipsis",
+                  "library": "lucide",
+                  "fill": "$text-tertiary"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "AZQ1i",
+              "name": "MMsgArea",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 14,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "MQFwB",
+                  "name": "MDivRow",
+                  "width": "fill_container",
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "L3qVhh",
+                      "name": "MDivPill",
+                      "fill": "#E5E7EB",
+                      "cornerRadius": 10,
+                      "padding": [
+                        2,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "a742E",
+                          "name": "MDivTxt",
+                          "fill": "$text-tertiary",
+                          "content": "今天 10:20",
+                          "fontFamily": "$font-body",
+                          "fontSize": 11,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "crRGU",
+                  "name": "MRowL",
+                  "width": "fill_container",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aayaj",
+                      "name": "MMsgL",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "RhTm9",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "#6366F1",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "t6P73",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "陈",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g8670",
+                          "name": "MMsgCol",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "ONRv2",
+                              "name": "MBubble",
+                              "fill": "$bg-card",
+                              "cornerRadius": [
+                                4,
+                                12,
+                                12,
+                                12
+                              ],
+                              "stroke": "$border-default",
+                              "strokeWidth": 1,
+                              "padding": [
+                                9,
+                                12
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bMGez",
+                                  "name": "MBubbleTxt",
+                                  "fill": "$text-primary",
+                                  "textGrowth": "fixed-width",
+                                  "width": 230,
+                                  "content": "你好，看了你写的《Go 并发模式实战》，受益很多！",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "xvrrG",
+                              "name": "MMsgMeta",
+                              "fill": "$text-tertiary",
+                              "content": "10:20",
+                              "fontFamily": "$font-body",
+                              "fontSize": 10,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v4epN",
+                  "name": "MRowR",
+                  "width": "fill_container",
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vbGNk",
+                      "name": "MMsgR",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "i6e0kX",
+                          "name": "MMsgCol",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "FLU7n",
+                              "name": "MBubble",
+                              "fill": "$primary",
+                              "cornerRadius": [
+                                12,
+                                4,
+                                12,
+                                12
+                              ],
+                              "padding": [
+                                9,
+                                12
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "h2GnAn",
+                                  "name": "MBubbleTxt",
+                                  "fill": "#FFFFFF",
+                                  "textGrowth": "fixed-width",
+                                  "width": 230,
+                                  "content": "谢谢支持！简单说：需要错误传播和统一取消就用 errgroup。",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "LldAE",
+                              "name": "MMetaRow",
+                              "gap": 3,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mSiYk",
+                                  "name": "MMetaTime",
+                                  "fill": "$text-tertiary",
+                                  "content": "10:22 ·",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cJg3C",
+                                  "name": "MMetaState",
+                                  "fill": "$primary",
+                                  "content": "已读",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "N0sC3",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "$primary",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "U0HEq7",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "我",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "I04rH0",
+                  "name": "MRowR",
+                  "width": "fill_container",
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "STvbj",
+                      "name": "MMsgR",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "C62etP",
+                          "name": "MMsgCol",
+                          "layout": "vertical",
+                          "gap": 3,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "bjGGd",
+                              "name": "MBubble",
+                              "fill": "$primary",
+                              "cornerRadius": [
+                                12,
+                                4,
+                                12,
+                                12
+                              ],
+                              "padding": [
+                                9,
+                                12
+                              ],
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "x4hZ5",
+                                  "name": "MBubbleTxt",
+                                  "fill": "#FFFFFF",
+                                  "content": "我待会儿把相关章节的链接发你",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "J4g0i",
+                              "name": "MMetaRow",
+                              "gap": 3,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "lpARw",
+                                  "name": "MMetaTime",
+                                  "fill": "$text-tertiary",
+                                  "content": "10:24 ·",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cQkKo",
+                                  "name": "MMetaState",
+                                  "fill": "$text-tertiary",
+                                  "content": "已送达",
+                                  "fontFamily": "$font-body",
+                                  "fontSize": 10,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jEXHs",
+                          "name": "MAvatar",
+                          "width": 32,
+                          "height": 32,
+                          "fill": "$primary",
+                          "cornerRadius": 16,
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Owoi7",
+                              "name": "MAvatarTxt",
+                              "fill": "#FFFFFF",
+                              "content": "我",
+                              "fontFamily": "$font-body",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "m2Yar",
+              "name": "MInputBar",
+              "width": "fill_container",
+              "fill": "$bg-card",
+              "stroke": "$border-light",
+              "strokeWidth": {
+                "top": 1
+              },
+              "gap": 10,
+              "padding": [
+                10,
+                12
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ELTpE",
+                  "name": "MInputBox",
+                  "width": "fill_container",
+                  "fill": "$bg-page",
+                  "cornerRadius": 8,
+                  "padding": [
+                    9,
+                    12
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "x3xNE",
+                      "name": "MInputPh",
+                      "fill": "$text-tertiary",
+                      "content": "输入消息…",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "sggeC",
+                  "name": "MSendBtn",
+                  "fill": "$primary",
+                  "cornerRadius": 8,
+                  "padding": [
+                    9,
+                    16
+                  ],
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "isgaC",
+                      "name": "MSendTxt",
+                      "fill": "#FFFFFF",
+                      "content": "发送",
+                      "fontFamily": "$font-body",
+                      "fontSize": 14,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "primary": {
+      "type": "color",
+      "value": "#0D9488"
+    },
+    "primary-bg": {
+      "type": "color",
+      "value": "#F0FDFA"
+    },
+    "success": {
+      "type": "color",
+      "value": "#22C55E"
+    },
+    "error": {
+      "type": "color",
+      "value": "#EF4444"
+    },
+    "bg-page": {
+      "type": "color",
+      "value": "#F5F5F5"
+    },
+    "bg-card": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#1A1A1A"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#6B7280"
+    },
+    "text-tertiary": {
+      "type": "color",
+      "value": "#9CA3AF"
+    },
+    "border-light": {
+      "type": "color",
+      "value": "#F3F4F6"
+    },
+    "border-default": {
+      "type": "color",
+      "value": "#E5E7EB"
+    },
+    "font-body": {
+      "type": "string",
+      "value": "Noto Sans SC"
+    }
+  },
+  "fileToken": "b0be5501-897f-4a0b-9b95-ff2d885fe9e6"
+}
