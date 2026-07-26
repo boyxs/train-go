@@ -133,7 +133,7 @@
 | 唯一键 `uk_tag_follow_edge (uid,tag_id)` | | 一个用户对一个标签一条边（FOR UPDATE 翻转）|
 | 索引 `idx_tag_follow_uid (uid,status)` | | 我关注的标签列表 |
 
-时间列一律 `bigint`(Unix 毫秒)。**三表均硬删风格、无 `deleted_at`**：`tagging` untag 物理删、`tag_follow` status 翻转（对齐 relation/interaction 计数表，避免软删幽灵冲突）。DDL 真相源 `tag/scripts/tag.sql`。
+时间列一律 `bigint`(Unix 毫秒)。**三表均硬删风格、无 `deleted_at`**：`tagging` untag 物理删、`tag_follow` status 翻转（对齐 relation/interaction 计数表，避免软删幽灵冲突）。DDL 真相源 `webook/migrations/shared/`。
 
 **与 category 的关系（本期结论：并存）**
 - `category`（5 值枚举）**保留不动**——仍管榜单分区 / 一级大类 / 意图大类。
@@ -295,7 +295,7 @@
 | 05 标签浏览页（移动） | `prd/tag/prototypes/05-标签浏览页-移动.png` | `otpOs` |
 | 06 搜索结果页（移动） | `prd/tag/prototypes/06-搜索结果页-移动.png` | `PVOAk` |
 | 服务文档 | `webook/tag/CLAUDE.md`（拆分服务文档）· `webook/search/CLAUDE.md`（检索服务） | — |
-| 建表脚本 | `webook/tag/scripts/tag.sql`（tag/tagging/tag_follow DDL） | — |
+| 建表迁移 | `webook/migrations/shared/`（tag/tagging/tag_follow DDL 在 baseline 内） | — |
 | CHANGELOG 追加 | ✅ 已追加（2026-07-11 ~ 07-12 多条：⑤关注/⑥本周新增/详情缓存/AI 推荐修复/配色收口/SQL 脚本） | — |
 
 > tag.pen 当前仅含 6 张标签交付原型（桌面 3 @y1389 + 移动 3 @y0）；复制基底 `rSwsj`/`tVVgY` 已在完成复制后删除（其源仍在 `chat.pen`，如需再建可重新复制）。

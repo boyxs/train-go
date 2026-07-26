@@ -17,8 +17,9 @@ go test ./internal/integration/...    # 集成测试（需 MySQL + Redis；cd in
 cd internal && wire ./...             # 重新生成 core 的 wire_gen.go（各模块同理 cd <svc>）
 make wire                             # 一键重生成全部模块的 wire_gen.go
 make -f mk/mock.mk mockgen            # 重新生成 Mock（内部逐模块 cd）
+make -f mk/db.mk help                 # 数据库迁移（golang-migrate；建表/改表/开租户库）
 make -f mk/es.mk help                 # ES 管理命令
-make -f mk/infra.mk help              # 基础设施管理
+make -f mk/infra.mk help              # 基础设施管理（K8s / kubectl；docker compose 分层起见 deploy/Makefile）
 
 # 启动 core 示例（默认用 config/local.yaml）
 cd internal && APP_ENV=config/local.yaml go run .
@@ -53,6 +54,7 @@ cd internal && APP_ENV=config/local.yaml go run .
 - `docker-compose.yaml` + 四份 `.env.<env>`（local/dev/staging/prod）
 - `./deploy.sh local`：本地开发（build 代码 + 暴露宿主端口给 go run / DBeaver）
 - `./deploy.sh <dev|staging|prod>`：服务器部署（pull ghcr 镜像）
+- `deploy/Makefile`（低配路径，资源紧张时用）：`make infra`（数据面）/ `make obs`（观测面）/ `make services`（应用**逐一** build+up，避免 compose 并行构建 OOM）；与 `deploy.sh` 共用同一份 compose + `.env.<env>`，可混用
 - 同时只跑一套（container_name 唯一），volume 按 project 隔离（`webook-<env>_*`）不串
 - K8s 走仓库根 `kubernetes/` 目录（已建），后续如引入 helm 再新开 `helm/`，均与 `deploy/` 并列，不挤压这里
 
@@ -85,7 +87,7 @@ Handler (web/) → Service (service/) → Repository (repository/) → DAO (dao/
 - **core**（最早）：整个服务在 `internal/` 下（含 `main.go` / `wire.go` / `ioc/`），历史遗留布局
 - **拆分服务**（`chat/`、`migrator/`、`interaction/`、`worker/`）：包平铺在 `<svc>/` 下，**不套 `internal/`**——单 module 仓库里 `<svc>/internal/` 只能挡仓内兄弟服务导包，当前无跨服务导包需求，边界靠 review 维持
 - **新增服务跟随平铺布局**，不效仿 core；每个拆分服务各自带 `<svc>/CLAUDE.md`（拆分原因 / 边界 / 接入方）
-- **端口分配（铁律，新增服务动手前必查现有占用）**：业务服务走 `80x0/80x1` 段——**每服务独占一个十位段**，HTTP（metrics/health 或 core 网关）= `80x0`、gRPC = `80x1`。已占用：core `8010/8011` · chat `8020` · comment `8030/8031` · interaction `8040/8041` · worker `8050` · relation `8060/8061` · tag `8070/8071` · search `8080/8081`。设计已预定（未落地）：permission `8090/8091`（`prd/permission/`）· feed `8100/8101`（`prd/feed/`）→ **下一个新服务用 `8110/8111`**。运维控制台（migrator）走 `82xx`、otel `88xx`、exporter `9xxx`。**禁止把新服务端口塞进别人的十位段**（如 relation 用 `8042` 撞进 interaction 的 `804x` 段）；config 5 份 yaml 的 `server.http.addr`/`server.grpc.addr` + deploy(compose/prometheus/nginx) 一致按此分配
+- **端口分配（铁律，新增服务动手前必查现有占用）**：业务服务走 `80x0/80x1` 段——**每服务独占一个十位段**，HTTP（metrics/health 或 core 网关）= `80x0`、gRPC = `80x1`。已落地占用：core `8010/8011` · chat `8020` · comment `8030/8031` · interaction `8040/8041` · worker `8050` · relation `8060/8061` · tag `8070/8071` · search `8080/8081` · **feed `8100/8101`**（已实现并接 prometheus job）。设计已预定（未落地）：permission `8090/8091`（`prd/permission/`）· im `8110/8111`（`prd/im/`，HTTP/WS 8110 + gRPC 8111）→ **下一个新服务用 `8120/8121`**。运维控制台（migrator）走 `82xx`、otel `88xx`、exporter `9xxx`。**禁止把新服务端口塞进别人的十位段**（如 relation 用 `8042` 撞进 interaction 的 `804x` 段）；config 5 份 yaml 的 `server.http.addr`/`server.grpc.addr` + deploy(compose/prometheus/nginx) 一致按此分配
 - 接 etcd 配置热更的服务（core / chat / migrator / interaction）`ioc/config.go` 同构持有 `ConfigChangeCallbacks`（`web.go` 追加回调、`main.go` 统一触发），新服务接热更时镜像此文件；**`worker` 是例外**——纯静态本地配置（只 `LoadLocal` 不 `WatchRemote`），etcd 仅用于 gRPC 服务发现，配置变更靠重启
 
 ## 分层规则
@@ -207,7 +209,8 @@ return &yv1.ListResponse{Items: slicex.Map(list, toPb)}, nil       // 批量同�
    - **豁免**：规则添加前已建好的索引可保持现状，不强制迁移；新建表 / 新加索引严格遵守
 8. **主键**：`id bigint NOT NULL AUTO_INCREMENT COMMENT '主键'`
 9. **Go 对应**：新表 struct 要加 `TableName()` 方法写明表名；字段 tag `gorm:"type:xxx;..."` 与 DDL 对齐
-10. **脚本同步**：所有表结构改动必须同步到对应 SQL 脚本（含列注释），不止改 Go struct 让 AutoMigrate 发挥；视图 `v_xxx` 也同步更新。**脚本落点按服务归属**：core（`internal/`）表 → `webook/scripts/webook.sql`；拆分服务表 → `<svc>/scripts/<svc>.sql`（如 `comment/scripts/comment.sql`、`relation/scripts/relation.sql`、`tag/scripts/tag.sql`）。纯 ES 服务（search）无 SQL 脚本，schema 真相源是 `<svc>/repository/dao/*_index.json`（见 ES 索引规范）
+10. **改表走迁移文件，不靠 AutoMigrate**（2026-07-26 起）：表结构改动一律新增 `webook/migrations/<FAMILY>/` 迁移，见下节「数据库与迁移」。**旧规则作废**——原「同步到 `<svc>/scripts/<svc>.sql`」已被迁移体系取代，**那些归档脚本已于 2026-07-26 删除**（git 历史可查，最后存在于 commit 942802e）：留着与在用的 `seed.sql` 同目录同后缀，误执行风险高于其参考价值。**视图 `v_*` 不走迁移**，真相源是 `migrations/tools/views_<FAMILY>.sql`（非版本化、幂等、`make -f mk/db.mk views` 执行）——理由见下节铁律 5。纯 ES 服务（search）无 SQL，schema 真相源是 `<svc>/repository/dao/*_index.json`（见 ES 索引规范）
+    - `<svc>/scripts/` 现在**只放 `seed.sql`**（开发种子，见下节）。别再往里加 DDL——那是 `migrations/` 的事。
 
 **DDL 模板**（最小可复制）：
 ```sql
@@ -222,6 +225,109 @@ CREATE TABLE `xxx` (
   INDEX `idx_xxx_biz_field` (`biz_field` ASC) USING BTREE
 ) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic COMMENT = '一句话讲这张表';
 ```
+
+## 数据库与迁移
+
+### 库拓扑（每租户一库）
+
+```
+webook              内容主库 —— C 端公共池，现有 9 服务共用（DSN 都指这里），无 tenant_id
+webook_platform     平台库   —— 1 个，permission 独占（org/plan/权限点树/跨租户索引表）
+webook_tenant_<n>   租户库   —— N 个，permission 独占（成员/部门/角色/矩阵/邀请），表内无 org_id
+webook_migrator     migrator 控制库（既有，不动）
+```
+
+- **内容数据一律留公共池**：文章 / 评论 / 互动 / 关注 / 标签 / 用户在 `webook` 库，不进租户库——一分库，全站推荐流 / 热榜 / 搜索就要跨 N 库聚合，已上线的 feed 写扩散与 ES 全废。
+- **租户私有表不带 `org_id` 列**：库即租户。这是分库的核心收益——不存在「忘写 `WHERE org_id=?` 跨租户泄漏」。
+- 拓扑全貌、两张跨库索引表（`org_member_index` / `org_invite_index`）的必要性、跨库无事务的补偿方案见 `prd/permission/ARCHITECTURE.md §3`。
+
+### DDL 唯一真相源 = `webook/migrations/`
+
+**库族（FAMILY）** = 一套版本化迁移序列 + 它适用的物理库集合。`tenant` 是唯一「1 序列 : N 实例」的族——这就是用 FAMILY 而不是库名做一级概念的原因。
+
+| FAMILY | 目标库 | 实例数 | 状态 |
+|--------|--------|--------|------|
+| `shared` | `webook` | 1 | 已落地（baseline 17 表 + 视图退出序列） |
+| `platform` | `webook_platform` | 1 | 随 permission 实现落地 |
+| `tenant` | `webook_tenant_<n>` | N | 同上 |
+| `migrator` | `webook_migrator` | 1 | 已落地（baseline 5 表 + 删 4 张改名遗留孤儿） |
+
+`webook_test`（集成测试库）**刻意不纳管**——它要能随时推平重建，`AutoMigrate` 的「无版本、可重复」正是这里要的特性。
+
+```bash
+make -f mk/db.mk up                                       # 全族升到最新
+make -f mk/db.mk up FAMILY=shared                         # 单族
+make -f mk/db.mk status                                   # 各族各实例版本 + dirty
+make -f mk/db.mk check                                    # 校验：无 dirty + 到 head + 同族一致（CI 门禁）
+make -f mk/db.mk drift FAMILY=shared                      # 活库 vs 迁移重建 三层比对
+make -f mk/db.mk create FAMILY=shared NAME=add_space_id    # 新建迁移（生成 up+down 两文件）
+make -f mk/db.mk new-tenant TENANT=2                      # 开租户：建库 + 重放 tenant 族
+make -f mk/db.mk down-one FAMILY=shared                   # 回滚一步
+make -f mk/db.mk force FAMILY=shared VERSION=2            # 迁移中断留 dirty 时钉正
+make -f mk/db.mk views                                    # 建排查用视图（非版本化、幂等）
+```
+
+**铁律**：
+1. **迁移能不能直接改，看它有没有「出门」**：**未提交 git 且只在开发机跑过** → 直接改原文件，改完推平重建验证（丢库 → `up` → `seed` → `views` → 六门禁），**不要另开补丁迁移**（那会把 schema 真相拆成「基线 + 一串 ALTER」）；**已提交 git 或在第二个环境执行过** → 禁止修改、一律新增迁移（版本表只记版本号不记内容哈希，改了各环境 schema 会悄悄分叉且无从发现）。判定：`git ls-files --error-unmatch <文件>` 有输出即走后者。
+2. **每个迁移的 `down` 必须能真回滚**，不许留空壳——宣称可回滚但实际不能，比明确标注不可回滚更危险。
+3. **`AutoMigrate` 是待摘除的过渡态**，不是并行方案。各服务 `ioc/db.go` 的 `dao.InitTable(db)` 暂时保留（摘除计划见 `prd/migrations/ARCHITECTURE.md §11.2` 阶段三），在它摘除前**定期跑 `drift` 是必需的**：双轨可能让某个环境建出不一样的表且不报错。
+4. **baseline 是从活库 `mysqldump --no-data` 导出的现状快照**，不是照抄手写 DDL——那类人工参考脚本与 `AutoMigrate` 实际建出的 schema 会漂移（`migrator` 库就踩过：手写脚本声明 5 表、活库实际 9 表，多出的 4 张是改表名留下的孤儿）。漂移时以 baseline 为基准，用 `drift` 比对。
+5. **视图不进版本序列**：真相源是 `migrations/tools/views_<FAMILY>.sql`（按族拆文件、非版本化、幂等、按需 `make views`）。理由是视图属排查工具而非业务 schema，占版本号会让「prod 可以不建视图」永远做不到，且改视图不必发版。`drift` 也因此刻意排除视图。
+6. **dirty 必须人工确认库内实际状态后才 `force`**，禁止盲目 force——固定步骤见 `migrations/README.md` 排障节。
+7. 迁移文件内可多语句（DSN 已带 `multiStatements=true`，缺它报 Error 1064）；DDL 本身仍受上节「数据表规范」10 条约束。
+8. 非本机库用 env 覆盖：`make -f mk/db.mk up DB_HOST=x DB_PASS='y'`。**DSN 是 URL 形式，密码含 `@ : / ? # &` 必须先 URL 编码**。
+
+设计与演进见 `prd/migrations/ARCHITECTURE.md`，操作与排障见 `webook/migrations/README.md`。
+
+### 种子数据（开发用，`<svc>/scripts/seed.sql`）
+
+建完表灌一批可用的测试数据。**每个服务一份自己的 seed.sql**，`make -f mk/db.mk seed` 按依赖顺序执行。
+
+```bash
+make -f mk/db.mk seed                 # 全部服务，顺序：internal → comment → interaction → relation → tag → chat
+make -f mk/db.mk seed SVC=comment     # 只跑一个
+make -f mk/db.mk seed-list            # 看哪些服务有 seed.sql
+```
+
+**内容**（35 篇真实技术随笔，正文沿用本仓历史数据，非编造）：
+
+| 数据 | 规模 | 覆盖的边界 case |
+|------|------|----------------|
+| user | 3（uid **1 / 101 / 102**，沿用历史 id） | uid 102 **无邮箱无密码、只有手机号** → 邮箱登录该失败、短信登录该通 |
+| article | 35（status 1/2/3 都有） | 草稿、已发布、仅自己可见三态齐 |
+| published_article | 25（其中 status=2 的 16 篇） | 含 status=1/3 的行 = **已发布后撤回 / 转私密**，读者查询只认 2 |
+| comment | 9，4 个楼 | 三级楼中楼（`root_id`/`pid` 串联）、作者回复自己文章 |
+| interaction | 16 篇 + 27 条明细 | 文章 35 有阅读数但零赞零收藏；有 `liked=0 collected=0` 的纯浏览行 |
+| relation | 4 条生效边 + 1 条取关 | uid 1 关注 101/102 → **关注流应恰好看到 9 篇**；取关边留 `status=0` |
+| tag | 9 标签 + 18 打标 + 8 关注 | 一文多标签（文章 8、23）、`source` 有 author/system 两种、有已取关标签 |
+| chat | 4 会话 + 12 消息 | `feedback` 三态（0/1/-1）都有 |
+
+**登录**：`3236447743@qq.com`(uid 1) / `123456@qq.com`(uid 101)，密码统一 **`@12345678a`**；uid 102 走手机 `18608261234` 短信登录。
+
+**约定**（新增 seed 必须遵守）：
+
+1. **种子绝不进 `migrations/`** —— 迁移会在所有环境 `up`，种子只该进开发/联调库。`seed` 目标另外硬拦了库名含 `prod` 的情况。
+2. **只占 id 1~99**（例外：`user` 还占 101/102，是历史数据沿用的 id），文件开头按 id 段 `DELETE` 再 `INSERT` → 可反复执行，改完文件重跑即生效。**DELETE 的 id 段要覆盖历史上用过的段**——只删当前在用的 id 会把旧版种子的行留成幽灵数据（本项目真实踩过：user 的 DELETE 从 `BETWEEN 1 AND 99` 改成 `IN (1,101,102)` 后，旧版的 uid 2/3 残留成了没有任何文章的幽灵用户）。
+3. **不用 `REPLACE INTO`** —— `comment.pid` 有自关联 `ON DELETE CASCADE` 外键，REPLACE 的隐式 DELETE 会级联删掉子评论。
+4. **顺序敏感**：`internal` 必须最先（其余服务的 `uid` / `biz_id` 都指向它的 user/article）。新增服务的 seed 记得加进 `mk/db.mk` 的 `SEED_ORDER`（该变量即执行顺序，各服务的依赖关系见 `prd/migrations/ARCHITECTURE.md §3.3`）。
+   - **种子落点跟依赖走，不跟表属主走**：一张表该由谁的 `seed.sql` 灌，看「它的依赖最晚被谁满足」。例 `ai_click_events` 属 core，但同时依赖 `article`(internal) 与 `conversation`(chat)，chat 排最后 → 种子放 `chat/scripts/seed.sql`。放错会让 `make seed SVC=<单个服务>` 产生悬空引用。
+5. **每张表 + 每列必须有 COMMENT，有门禁把着**：`make -f mk/db.mk comments-check`（任何表或列缺 COMMENT 即非 0 退出）。
+   - **为什么需要门禁**：`AutoMigrate` **不生成 COMMENT**，而 baseline 是从活库 dump 的——只要 AutoMigrate 还在启动路径跑，新加的列就可能悄悄没注释，靠人眼看不住。
+   - **本项目真实踩过**：原先每列注释写在人工维护的 `<svc>/scripts/<svc>.sql` 里（那些脚本存在的理由正是「含 AutoMigrate 不保证的注释/索引/字符集」）。2026-07-26 删除归档时注释随之丢失（归档曾是唯一记录处），注释原文从 git commit `942802e` 回收、归档未覆盖的逐条补写后**直接并入两族 baseline**（`migrations/` 尚未出门，按铁律 1 第一分支改原文件，不另开补丁迁移）。
+   - **加列时注释和列一起写进迁移**，不要指望事后补。
+6. **三者必须完整对齐，对所有纳管库族成立**：每张业务表都要有 ① 迁移（`migrations/<FAMILY>/`）② 视图（`migrations/tools/views_<FAMILY>.sql` 的 `v_<表名>`）③ 种子（`<svc>/scripts/seed.sql`，仅 `shared` 族需要——其余族的表是运行时数据不灌种子）。现状：`shared` 17 表三项全覆盖 · `migrator` 5 表迁移+视图全覆盖。加表时对应三处都要补，**视图覆盖有门禁**：`make -f mk/db.mk views-check`（缺口即非 0 退出）。
+7. **计数列必须与明细自洽**：`interaction.like_count` = `user_interaction` 里 `liked=1` 的行数；`relation_stats` 与 `status=1` 的关注边一致；`tag.ref_count`/`follow_count` 同理。不自洽会让「已点赞但计数 0」这类 bug 分不清是种子问题还是代码问题。
+8. **时间列写固定 Unix 毫秒值**，不用 `NOW()`——便于跨环境比对。
+9. **派生表的种子只是联调快照，会被真实计算覆盖**：`article_ranking`（热榜 cron 算）与 `ai_click_events`（埋点写入）照样要灌——铁律 6 的三者对齐对它们同样成立，缺了页面联调就是空的。但灌的值必须与来源自洽（ranking 按 `interaction.like_count` 降序），且任务真跑一轮会覆盖，这是预期行为不是冲突。
+
+### 分库后 DAO 分两类（permission 服务专属）
+
+| 类别 | 注入 | 取库 |
+|------|------|------|
+| 平台库 DAO | 固定 `*gorm.DB` | 直接用 |
+| 租户库 DAO | `tenantdb.Resolver` | 方法内 `r.DB(ctx)`，orgId 从 ctx 取；**ctx 无 orgId 直接报错，不给默认库兜底** |
+
+`pkg/tenantdb` 尚未实现（属 permission P1-1b）。**其它服务不涉及**，照旧注入单个 `*gorm.DB`。
 
 ## ES 索引规范
 

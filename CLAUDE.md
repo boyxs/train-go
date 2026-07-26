@@ -51,14 +51,20 @@
 ```
 work/
 ├── webook/          # Go 后端 → 详见 webook/CLAUDE.md
+│   └── migrations/  # 数据库 DDL 唯一真相源（golang-migrate）→ 详见 migrations/README.md
 ├── webook-fe/       # React 前端 → 详见 webook-fe/CLAUDE.md
+├── deploy/          # L1 部署唯一真相源（compose + .env.<env> + deploy.sh + Makefile）→ 详见 deploy/README.md
+├── kubernetes/      # L2 K8s manifest（mysql/redis/etcd，配 webook/mk/infra.mk）
 ├── prd/             # 各模块产品/设计文档 + 原型资产（PRD / .pen / 导出 PNG）
+├── docs/            # 第三方组件学习笔记（grafana / prometheus / opentelemetry）
+├── sandbox/         # 技术验证 demo（gin / gorm / grpc / sarama…），不参与构建
 ├── CLAUDE.md        # 本文件：全局协作规则
 └── CHANGELOG.md     # 变更日志（日期降序）
 ```
 
 - **后端 API 路由**：查看各 Handler 的 `RegisterRoutes` 方法（`internal/web/*.go`）
 - **前端页面路由**：查看 `app/` 目录结构（`(auth)/` 公开、`(main)/` 需登录、`(chat)/` 聊天）
+- **数据库改表（铁律）**：DDL 唯一真相源是 `webook/migrations/`，用 `cd webook && make -f mk/db.mk create FAMILY=<shared|platform|tenant|migrator> NAME=xxx` 新增迁移，写完 `make -f mk/db.mk drift FAMILY=x` 确认无漂移。**禁止**改已提交的迁移文件（版本表只记版本号不记内容哈希，改了各环境错位且无从发现——要改就新加一个）；**禁止**只改 Go struct 靠 `AutoMigrate` 建表（它是待摘除的过渡态，只在集成测试库有效）；`<svc>/scripts/` 下现在只有在用的 `seed.sql`（旧的 `<svc>.sql` 归档已删除）。设计与库族拓扑见 `prd/migrations/ARCHITECTURE.md`，操作见 `webook/migrations/README.md`
 - **设计 / 产品文档落点（铁律）**：每个模块的 PRD、原型 `.pen`、导出 PNG 等**所有设计资产统一放 `prd/<模块>/`**（如 `prd/comment/`、`prd/article/`、`prd/chat/`），与已有 `.pen` 同目录集中管理。**禁止**散落到 `webook/<svc>/docs/`、前端代码目录或别处；Pencil 原型 `export_nodes` 的 PNG 也必须写入对应 `prd/<模块>/`
 
 ## 前后端协作规则
@@ -139,6 +145,22 @@ review 收尾前用 `grep -rn '<旧服务名>'` 全仓扫一遍，确认上面 1
 ```
 # ── 区域名 ────────────────────────────────────────────────
 ```
+
+**注释只写「不看会写错什么」，不写「我当时怎么想的」。** 决策过程与踩坑经过的家是 `prd/<模块>/ARCHITECTURE.md` 与 `CHANGELOG.md`；代码 / 脚本 / Makefile 注释只留执行者当场需要的那几句。适用全部文件类型（`.go` `.tsx` `.sql` `.mk` `Makefile`）。
+
+| 保留（功能注释） | 删掉（多余注释） |
+|---|---|
+| 字段语义与枚举取值（`status: 1=已关注 0=已取关`） | 事故叙事：「本项目真实踩过…」「早期版本这里…」 |
+| 顺序 / 原子性约束（先父后子插入、禁 `REPLACE INTO`） | 跨文件指路：`见 xxx.md §3`、`约定见 yyy 头部`、commit 号 |
+| 非显然的坑（DSN 密码需 URL 编码、`multiStatements=true` 必加） | 复述规则或门禁已强制的约束——门禁会失败，注释不会 |
+| 数据映射与可验证断言（`uid 1 的关注流应恰好 9 篇`） | 自辩自夸：「不是随机造的」「不是照抄 xxx」「靠人眼看不住」 |
+| 用法示例（文件头的命令速查） | 同一事实在同文件出现两次 |
+
+- **正文注释块 ≤ 4 行**。超了通常是掺进了决策过程——把「为什么这么定」搬去文档，只留「是什么」
+- **文件头不限行数，但只装三样**：这文件是什么 · 怎么用（命令速查）· 数据与字段规格（seed 的关注图、枚举取值、可验证断言）。规格本身多长就多长，决策过程与事故经过一律不进
+- 写「为什么」限一句，且必须是「不这样会怎样」的因果，不是过程回忆
+- **不留引用，没有例外**：包括文件头的导航指针。要找某模块的设计文档，去 `prd/<模块>/` 找——注释里指路只会在文件搬家、章节改号后变成错的路标
+- **规则只在一个地方写**：注释里复述规则会与规则本身漂移（真实踩过——`baseline` 文件头抄了旧版无条件铁律，规则改了文件头没改）
 
 ## 记录
 

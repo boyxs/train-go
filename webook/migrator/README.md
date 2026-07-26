@@ -43,9 +43,13 @@ mysql -uroot -p13520 -e "CREATE DATABASE IF NOT EXISTS webook_migrator CHARACTER
 mysql -uroot -p13520 -e "CREATE DATABASE IF NOT EXISTS webook_migrator_test CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci"
 ```
 
-5 张控制库表（task / checkpoint / validate_log / audit_log / dead_letter）首次启动 migrator 时 GORM AutoMigrate 自动建。
+5 张控制库表（task / checkpoint / validate_log / audit_log / dead_letter）建表走迁移：
 
-> 注：GORM AutoMigrate 只建/补字段，**不会**修改/删除已有索引；改索引定义需手跑 ALTER（以 `scripts/migrator.sql` 为准）。
+```bash
+cd webook && make -f mk/db.mk up FAMILY=migrator
+```
+
+> 注：首次启动 migrator 时 GORM AutoMigrate 也会建表，但它只建/补字段、**不会**修改或删除已有索引（本库因此残留过 4 张改表名遗留的孤儿表）。DDL 真相源是 `webook/migrations/migrator/`，改表一律新增迁移。
 
 ### 0.4 建业务表（demo 用）
 

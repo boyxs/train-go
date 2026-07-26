@@ -17,7 +17,7 @@
 | errs | `errs/error.go`（ErrFollowSelf/ErrBlockSelf/ErrBlockedTarget/ErrBlockedByTarget/ErrInvalidArg） | ✅ |
 | proto | `api/proto/relation/v1/relation.proto` → `make gen` → `api/gen/relation/v1/` | ✅ |
 | gRPC server | `grpc/relation.go`（RelationServer + `toPb<Type>`）+ `grpc/validate.go` | ✅ |
-| DDL | `scripts/relation.sql`（3 表） | ✅ |
+| DDL | 3 表（当时落 `scripts/relation.sql`，2026-07-26 起真相源转 `webook/migrations/shared/`） | ✅ |
 | test | `integration/`（dao/repo/service 三 suite，**32 用例真库全绿**） | ✅ |
 
 **验证命令**（需本机 MySQL:3306 + Redis:6379，库 `webook_test`）：

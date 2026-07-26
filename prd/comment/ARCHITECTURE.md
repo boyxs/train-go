@@ -46,7 +46,7 @@ CREATE TABLE `comment` (
 ```
 
 - `Pid` 用 `sql.NullInt64`（一级评论 NULL），`ParentComment` 自关联外键 `ON DELETE CASCADE`（对齐原设计）。**删除走软删**（UPDATE deleted_at）不触发 CASCADE；级联由 DAO 显式实现——删一级评论整楼软删（`root_id` 命中），删楼内回复仅自身、子回复保留。
-- DAO struct 同步 `TableName()` + `autoCreateTime/UpdateTime:milli` + `softDelete:milli`；DDL 同步 `comment/scripts/comment.sql`。
+- DAO struct 同步 `TableName()` + `autoCreateTime/UpdateTime:milli` + `softDelete:milli`；DDL 真相源 `webook/migrations/shared/`。
 
 ### 1.2 核心查询
 
@@ -135,7 +135,7 @@ service CommentService {
 ## 6. 任务拆分（含已完成）
 
 1. ✅ **proto**：`comment.proto`（无 LikeComment，含 BatchGetComments）+ `make gen`
-2. ✅ **dao model**：`comment` model（Pid nullable + ParentComment FK，无 like_cnt）+ `init_table` + `scripts/comment.sql`
+2. ✅ **dao model**：`comment` model（Pid nullable + ParentComment FK，无 like_cnt）+ `init_table` + DDL（当时落 `scripts/comment.sql`，2026-07-26 起真相源转 `webook/migrations/shared/`）
 3. ✅ **dao 查询**：`Insert`(算 root_id+reply_cnt) / `FindById` / `BatchGet` / `PageRoots`(时间) / `ListReplies` / `Delete`(鉴权软删) / `Count`，集成测试全绿
 4. **repository**（进行中）：`toDomain`/`toEntity`（单条，批量 `slicex.Map`）+ cnt 的 Cache-Aside
 5. **cache**：`RedisCommentCache`（cnt key + jitter）

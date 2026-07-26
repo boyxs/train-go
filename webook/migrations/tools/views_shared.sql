@@ -1,0 +1,30 @@
+-- 排查用时间换算视图（非版本化、可选执行、幂等）
+--
+-- 用途：把 bigint 毫秒时间列换算成可读 datetime，供手工排查用；应用代码从不查 v_*。
+-- 不进迁移序列：视图是排查工具不是业务 schema，占版本号会让 prod 无法选择不建。
+--
+-- 执行：cd webook && make -f mk/db.mk views [FAMILY=shared]
+-- 幂等：CREATE OR REPLACE VIEW 可反复执行；已剥离 DEFINER 以免绑死 root@localhost。
+--
+-- 过滤软删的视图一律写 `COALESCE(deleted_at,0)=0`：本库多数 deleted_at 可空，0 与 NULL 都
+-- 表示未删，写成 `deleted_at=0` 会把 NULL 行整片漏掉。
+-- 其余视图（v_article / v_user / v_conversation / v_message / v_published_article）刻意不过滤，
+-- 排查「这条记录去哪了」时需要看到软删行。
+
+CREATE OR REPLACE VIEW `v_ai_click_events` AS select `ai_click_events`.`id` AS `id`,`ai_click_events`.`user_id` AS `user_id`,`ai_click_events`.`article_id` AS `article_id`,`ai_click_events`.`conversation_id` AS `conversation_id`,`ai_click_events`.`source` AS `source`,from_unixtime((`ai_click_events`.`created_at` / 1000)) AS `created_at`,from_unixtime((`ai_click_events`.`updated_at` / 1000)) AS `updated_at` from `ai_click_events` where (coalesce(`ai_click_events`.`deleted_at`,0) = 0);
+CREATE OR REPLACE VIEW `v_article` AS select `article`.`id` AS `id`,`article`.`title` AS `title`,`article`.`abstract` AS `abstract`,`article`.`author_id` AS `author_id`,`article`.`status` AS `status`,`article`.`category` AS `category`,from_unixtime((`article`.`created_at` / 1000)) AS `created_at`,from_unixtime((`article`.`updated_at` / 1000)) AS `updated_at` from `article`;
+CREATE OR REPLACE VIEW `v_article_ranking` AS select `article_ranking`.`id` AS `id`,`article_ranking`.`date` AS `date`,`article_ranking`.`dimension` AS `dimension`,`article_ranking`.`category` AS `category`,`article_ranking`.`rank` AS `rank`,`article_ranking`.`article_id` AS `article_id`,`article_ranking`.`score` AS `score`,left(`article_ranking`.`snapshot`,120) AS `snapshot_preview`,from_unixtime((`article_ranking`.`created_at` / 1000)) AS `created_at` from `article_ranking` order by `article_ranking`.`date` desc,`article_ranking`.`dimension`,`article_ranking`.`category`,`article_ranking`.`rank`;
+CREATE OR REPLACE VIEW `v_conversation` AS select `conversation`.`id` AS `id`,`conversation`.`user_id` AS `user_id`,`conversation`.`title` AS `title`,from_unixtime((`conversation`.`created_at` / 1000)) AS `created_at`,from_unixtime((`conversation`.`updated_at` / 1000)) AS `updated_at` from `conversation`;
+CREATE OR REPLACE VIEW `v_interaction` AS select `interaction`.`id` AS `id`,`interaction`.`biz` AS `biz`,`interaction`.`biz_id` AS `biz_id`,`interaction`.`read_count` AS `read_count`,`interaction`.`like_count` AS `like_count`,`interaction`.`collect_count` AS `collect_count`,from_unixtime((`interaction`.`created_at` / 1000)) AS `created_at`,from_unixtime((`interaction`.`updated_at` / 1000)) AS `updated_at` from `interaction`;
+CREATE OR REPLACE VIEW `v_message` AS select `message`.`id` AS `id`,`message`.`conversation_id` AS `conversation_id`,`message`.`role` AS `role`,left(`message`.`content`,100) AS `content_preview`,from_unixtime((`message`.`created_at` / 1000)) AS `created_at` from `message`;
+CREATE OR REPLACE VIEW `v_published_article` AS select `published_article`.`id` AS `id`,`published_article`.`title` AS `title`,`published_article`.`abstract` AS `abstract`,`published_article`.`author_id` AS `author_id`,`published_article`.`status` AS `status`,`published_article`.`category` AS `category`,from_unixtime((`published_article`.`created_at` / 1000)) AS `created_at`,from_unixtime((`published_article`.`updated_at` / 1000)) AS `updated_at` from `published_article`;
+CREATE OR REPLACE VIEW `v_user` AS select `user`.`id` AS `id`,`user`.`email` AS `email`,`user`.`nickname` AS `nickname`,from_unixtime((`user`.`birthday` / 1000)) AS `birthday`,`user`.`about_me` AS `about_me`,`user`.`phone` AS `phone`,from_unixtime((`user`.`created_at` / 1000)) AS `created_at`,from_unixtime((`user`.`updated_at` / 1000)) AS `updated_at` from `user`;
+CREATE OR REPLACE VIEW `v_user_interaction` AS select `user_interaction`.`id` AS `id`,`user_interaction`.`biz` AS `biz`,`user_interaction`.`biz_id` AS `biz_id`,`user_interaction`.`user_id` AS `user_id`,`user_interaction`.`liked` AS `liked`,`user_interaction`.`collected` AS `collected`,from_unixtime((`user_interaction`.`created_at` / 1000)) AS `created_at`,from_unixtime((`user_interaction`.`updated_at` / 1000)) AS `updated_at` from `user_interaction`;
+CREATE OR REPLACE VIEW `v_comment` AS SELECT `id`,`biz`,`biz_id`,`uid`,`root_id`,`pid`,LEFT(`content`,60) AS `content_preview`,`reply_cnt`,from_unixtime(`created_at`/1000) AS `created_at`,from_unixtime(`updated_at`/1000) AS `updated_at` FROM `comment` WHERE COALESCE(`deleted_at`,0)=0;
+CREATE OR REPLACE VIEW `v_published_article_v1` AS SELECT `id`,`title`,`abstract`,`author_id`,`status`,`category`,from_unixtime(`created_at`/1000) AS `created_at`,from_unixtime(`updated_at`/1000) AS `updated_at` FROM `published_article_v1` WHERE COALESCE(`deleted_at`,0)=0;
+CREATE OR REPLACE VIEW `v_relation_follow` AS SELECT `id`,`follower_id`,`followee_id`,`status`,from_unixtime(`created_at`/1000) AS `created_at`,from_unixtime(`updated_at`/1000) AS `updated_at` FROM `relation_follow`;
+CREATE OR REPLACE VIEW `v_relation_stats` AS SELECT `id`,`uid`,`followee_cnt`,`follower_cnt`,from_unixtime(`created_at`/1000) AS `created_at`,from_unixtime(`updated_at`/1000) AS `updated_at` FROM `relation_stats`;
+CREATE OR REPLACE VIEW `v_relation_block` AS SELECT `id`,`uid`,`blocked_uid`,from_unixtime(`created_at`/1000) AS `created_at` FROM `relation_block`;
+CREATE OR REPLACE VIEW `v_tag` AS SELECT `id`,`name`,`slug`,`type`,`description`,`ref_count`,`follow_count`,from_unixtime(`created_at`/1000) AS `created_at`,from_unixtime(`updated_at`/1000) AS `updated_at` FROM `tag`;
+CREATE OR REPLACE VIEW `v_tagging` AS SELECT `id`,`tag_id`,`biz`,`biz_id`,`source`,from_unixtime(`created_at`/1000) AS `created_at`,from_unixtime(`updated_at`/1000) AS `updated_at` FROM `tagging`;
+CREATE OR REPLACE VIEW `v_tag_follow` AS SELECT `id`,`uid`,`tag_id`,`status`,from_unixtime(`created_at`/1000) AS `created_at`,from_unixtime(`updated_at`/1000) AS `updated_at` FROM `tag_follow`;
